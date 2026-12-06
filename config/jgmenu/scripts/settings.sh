@@ -1,39 +1,39 @@
 #!/usr/bin/env bash
 
-# Print the i3blocks bar label first
-echo "⚙"
-
-# Only open the jgmenu popup on left-click ($BLOCK_BUTTON == 1)
-if [ "$BLOCK_BUTTON" != "1" ]; then
+# Only open the jgmenu popup on left-click (BLOCK_BUTTON == 1) or direct keybind launch
+if [ -n "$BLOCK_BUTTON" ] && [ "$BLOCK_BUTTON" != "1" ]; then
+    echo "[⚙]"
     exit 0
 fi
 
-# Build dynamic wallpaper submenu entries from ~/Pictures
-wallpapers=""
-shopt -s nullglob nocaseglob
-for img in "$HOME/Pictures/"*.{jpg,jpeg,png}; do
-    name=$(basename "$img")
-    wallpapers+="${name},feh --bg-fill '${img}',preferences-desktop-wallpaper\n"
-done
-shopt -u nullglob nocaseglob
-
-if [ -z "$wallpapers" ]; then
-    wallpapers="No images in ~/Pictures,true,dialog-information\n"
+# Build dynamic jgmenu submenu entries from ~/Pictures
+WALL_ENTRIES=""
+if [ -d "$HOME/Pictures" ]; then
+    while IFS= read -r -d '' img; do
+        name=$(basename "$img")
+        WALL_ENTRIES+="[~] $name,feh --bg-fill \"$img\"\n"
+    done < <(find "$HOME/Pictures" -maxdepth 2 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -print0 | sort -z)
 fi
 
-# Pipe CSV menu into jgmenu anchored at the cursor
+if [ -z "$WALL_ENTRIES" ]; then
+    WALL_ENTRIES="[!] No images in ~/Pictures,\n"
+fi
+
+# Pipe main menu + wallpaper submenu directly into jgmenu
 printf "%b" "\
-Appearance and Themes,lxappearance,preferences-desktop-theme
-Display and Monitors,arandr,video-display
-Audio Mixer,pavucontrol,audio-volume-high
-Network and VPN,nm-connection-editor,network-wireless
-Lockscreen Themes,gtk-launch mint-lock-explorer,system-lock-screen
+[A] Appearance and Themes,lxappearance
+[D] Display and Monitors,arandr
+[V] Audio Mixer,pavucontrol
+[N] Network and VPN,nm-connection-editor
+[L] Lockscreen Themes,gtk-launch mint-lock-explorer
 ^sep()
-Wallpapers,^checkout(wallpapers),preferences-desktop-wallpaper
-^sep()
-Reload i3 Config,i3-msg reload,view-refresh
+[W] Wallpapers,^checkout(wallpapers)
+[R] Reload i3 Config,i3-msg reload
 
 ^tag(wallpapers)
-Default Eclipse,feh --bg-fill '$HOME/.config/i3/wallpaper.jpg',preferences-desktop-wallpaper
+[*] Default Eclipse,feh --bg-fill ~/.config/i3/wallpaper.jpg
 ^sep()
-${wallpapers}" | jgmenu --simple --at-pointer >/dev/null 2>&1 &
+${WALL_ENTRIES}" | jgmenu --simple
+
+echo "[⚙]"
+

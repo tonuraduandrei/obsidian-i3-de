@@ -1,20 +1,20 @@
 [global]
     font = Terminus 10
     frame_width = 2
-    frame_color = "#ff00ff"
-    separator_color = "#bd93f9"
+    frame_color = "#9D4EDD"
+    separator_color = "#5A3D7A"
     corner_radius = 0
     origin = top-right
     offset = 12x36
-    background = "#000000"
-    foreground = "#ffffff"
+    background = "#080510"
+    foreground = "#E0E0E0"
     timeout = 4
     sort = yes
     notification_limit = 3
 
 [osd]
-    summary = "*"
-    highlight = "#ff00ff"
+    appname = "osd"
+    highlight = "#C77DFF"
     format = "<b>%s</b>\n%b"
     timeout = 2
 

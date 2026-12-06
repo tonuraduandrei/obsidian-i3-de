@@ -171,6 +171,7 @@ for_window [class="sober_services" title="Servers"] floating enable, move positi
 for_window [class="Gsimplecal"] floating enable, border pixel 2, move position 1710 32, focus
 for_window [class="KeybindCheatsheet"] floating enable, border pixel 2, resize set 780 480, move position center
 for_window [class="LinecastFloat"] floating enable, border pixel 2, resize set 950 620, move position center
+for_window [class="floating-runner"] floating enable, move position center
 
 # ==========================================
 # 5. AUTOSTART & BAR
