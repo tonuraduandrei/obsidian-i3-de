@@ -1,0 +1,28 @@
+stay_alive           = 0
+tint2_look           = 0
+position_mode        = pointer
+at_pointer           = 1
+edge_snap_x          = 10
+terminal_exec        = kitty
+terminal_args        = -e
+
+menu_margin_x        = 0
+menu_margin_y        = 22
+menu_radius          = 0
+menu_border          = 1
+menu_halign          = left
+menu_valign          = top
+
+item_height          = 26
+item_padding_x       = 10
+font                 = Terminus 10
+icon_size            = 0
+
+color_menu_bg        = #080510 95
+color_menu_border    = #9D4EDD 100
+color_norm_bg        = #080510 0
+color_norm_fg        = #E0E0E0 100
+color_sel_bg         = #9D4EDD 100
+color_sel_fg         = #080510 100
+color_sel_border     = #C77DFF 100
+color_sep_fg         = #5A3D7A 100

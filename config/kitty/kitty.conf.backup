@@ -1,0 +1,46 @@
+# --- GNOME Terminal Look & Feel ---
+
+# Color Scheme (GNOME Terminal Default Dark)
+background            #1e1e1e
+foreground            #ffffff
+cursor                #ffffff
+selection_background  #b5d5ff
+selection_foreground  #000000
+
+# ---- Font ------
+# Prioritizing your custom Monocraft pixel font over generic Monospace
+font_family      Monocraft
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+font_size        11.0
+
+# Layout & Windows
+window_padding_width 4
+hide_window_decorations no
+
+# Scrollback
+scrollback_lines 10000
+
+# Clipboard behavior (FIXED: Uses correct kitty action names)
+map ctrl+shift+c copy_to_clipboard
+map ctrl+shift+v paste_from_clipboard
+
+# --- Force Active Transparency Engine ---
+remember_window_size no
+initial_window_width 800
+initial_window_height 600
+background_opacity 0.85
+dynamic_background_opacity yes
+
+# --- Fix Browser Paste Artifacts (8;6u Bug Fix) ---
+paste_actions replace-dangerous-control-codes,confirm
+
+# --- Force System Mouse Pointer Theme ---
+pointer_shape_theme      oreo_spark_purple_cursors
+default_pointer_shape    arrow
+
+# --- Custom Purple Mouse Pointer Color ---
+# This creates a solid purple pointer with a bright neon lilac outline
+mouse_custom_color_arrow #8a2be2 #d8bfd8
+

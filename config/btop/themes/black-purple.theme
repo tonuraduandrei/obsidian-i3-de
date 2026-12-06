@@ -1,0 +1,85 @@
+# Pure Purple & Neon Magenta Theme for btop
+# Contrast built from Void Purple (#3c096c), Orchid (#9d4edf), and Neon Magenta (#ff007f)
+
+# Main background (ignored when theme_background = False in btop.conf)
+theme[main_bg]="#0a0810"
+
+# Crisp lavender-white text for sharp readability
+theme[main_fg]="#f3e8ff"
+
+# Electric neon magenta box titles
+theme[title]="#ff007f"
+
+# Bright pastel pink for keyboard shortcut keys
+theme[hi_fg]="#ff99dd"
+
+# Deep royal purple selection bar with pure white text
+theme[selected_bg]="#5a189a"
+theme[selected_fg]="#ffffff"
+
+# Muted cosmic purple for inactive items
+theme[inactive_fg]="#4d446f"
+
+# Soft pink-lavender for graph text and uptime
+theme[graph_text]="#f5d0fe"
+
+# Dark void track behind percentage meters
+theme[meter_bg]="#120e1e"
+
+# Bright orchid-pink for mini process graphs and status details
+theme[proc_misc]="#e879f9"
+
+# Alternating Neon Magenta and Deep Purple borders for clean panel separation
+theme[cpu_box]="#ff007f"
+theme[mem_box]="#9d4edf"
+theme[net_box]="#ff4081"
+theme[proc_box]="#7b2cbf"
+
+# Deep plum-purple divider lines
+theme[div_line]="#4a0e4e"
+
+# Temperature graph: Royal Violet -> Neon Magenta -> Hot Pink Peak
+theme[temp_start]="#7b2cbf"
+theme[temp_mid]="#ff007f"
+theme[temp_end]="#ff99dd"
+
+# CPU graph: Deep Void Purple -> Electric Neon Magenta -> Bright Pink
+theme[cpu_start]="#3c096c"
+theme[cpu_mid]="#ff007f"
+theme[cpu_end]="#ff80bf"
+
+# Mem/Disk free meter: Deep Indigo -> Bright Orchid (cool purple tone)
+theme[free_start]="#240046"
+theme[free_mid]="#6b21a8"
+theme[free_end]="#c084fc"
+
+# Mem/Disk cached meter: Dark Violet -> Soft Lilac
+theme[cached_start]="#3c096c"
+theme[cached_mid]="#9d4edf"
+theme[cached_end]="#e0aaff"
+
+# Mem/Disk available meter: Violet -> Neon Rose
+theme[available_start]="#5a189a"
+theme[available_mid]="#ff4081"
+theme[available_end]="#ff99dd"
+
+# Mem/Disk used meter: Electric Magenta -> Hot Crimson-Pink Alert
+theme[used_start]="#d946ef"
+theme[used_mid]="#ff007f"
+theme[used_end]="#ff1493"
+
+# Download graph: Deep Purple -> Bright Orchid-Pink
+theme[download_start]="#3c096c"
+theme[download_mid]="#9d4edf"
+theme[download_end]="#e879f9"
+
+# Upload graph: Dark Plum -> Neon Magenta -> Hot Pink
+theme[upload_start]="#590d22"
+theme[upload_mid]="#ff007f"
+theme[upload_end]="#ff66cc"
+
+# Process list gradient: Violet -> Neon Magenta -> Bright Pink
+theme[process_start]="#7b2cbf"
+theme[process_mid]="#ff007f"
+theme[process_end]="#ff99dd"
+

@@ -1,0 +1,11 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Dracula-Icons";
+    display-drun: ">";
+    display-run: "$";
+    display-window: "~";
+    drun-display-format: "{name}";
+}
+
+@theme "~/.config/rofi/amoled-purple.rasi"

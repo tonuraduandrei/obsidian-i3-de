@@ -1,0 +1,22 @@
+/* Neon Purple Accent Overlay for Adwaita-AMOLED */
+@define-color theme_selected_bg_color #9D4EDD;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color borders #3C1E5E;
+
+view:selected, treeview:selected, row:selected, *:selected {
+    background-color: #9D4EDD;
+    color: #FFFFFF;
+}
+
+button:hover {
+    border-color: #C77DFF;
+}
+
+button:checked, button:active {
+    background-color: #9D4EDD;
+    color: #FFFFFF;
+}
+
+scrollbar slider:hover {
+    background-color: #C77DFF;
+}

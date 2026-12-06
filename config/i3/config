@@ -1,0 +1,206 @@
+# Set Super (Windows key) as main modifier
+set $mod Mod4
+
+# Font (Your Terminus font)
+font pango:Terminus 10
+
+# Use Mouse+$mod to drag/resize floating windows
+floating_modifier $mod
+
+# ==========================================
+# 1. APPS & LAUNCHERS
+# ==========================================
+
+## Terminal
+bindsym Control+Mod1+t exec --no-startup-id kitty
+bindsym $mod+Return exec --no-startup-id kitty
+
+## System Monitor (btop)
+bindsym Control+Shift+Escape exec --no-startup-id kitty --start-as=maximized -e btop
+
+## Clipboard Manager (GPaste)
+set $clipboard /usr/libexec/gpaste/gpaste-ui
+bindsym $mod+v exec --no-startup-id $clipboard
+bindsym Menu exec --no-startup-id $clipboard
+
+## File Manager (Nemo)
+bindsym $mod+e exec --no-startup-id nemo
+
+## Emoji Picker
+bindsym $mod+grave exec --no-startup-id flatpak run com.tomjwatson.Emote
+
+## App Launcher
+bindsym $mod+r exec --no-startup-id rofi -show drun
+
+## Keybinds Cheatsheet
+bindsym $mod+Shift+slash exec --no-startup-id ~/.config/i3/cheatsheet.sh
+
+## Toggle Screen Recording
+bindsym Control+Mod1+Shift+r exec --no-startup-id ~/.config/i3/record_toggle.sh
+
+## Screenshot Area
+bindsym --release Print exec --no-startup-id env GTK_THEME=Adwaita-AMOLED gnome-screenshot -a
+
+## Screenshot Fullscreen
+bindsym --release Shift+Print exec --no-startup-id env GTK_THEME=Adwaita-AMOLED gnome-screenshot
+
+## Screenshot Window
+bindsym --release Control+Mod1+Sys_Req exec --no-startup-id env GTK_THEME=Adwaita-AMOLED gnome-screenshot -w
+
+## Lock Screen
+bindsym $mod+Control+l exec --no-startup-id ~/.local/bin/mint-lock lock
+
+## Lock Screen Theme Explorer
+bindsym $mod+Mod1+l exec --no-startup-id gtk-launch mint-lock-explorer
+
+## Power Menu
+bindsym $mod+Shift+e exec --no-startup-id ~/.config/jgmenu/scripts/powermenu.sh
+
+# ==========================================
+# 2. POWER & HARDWARE KEYS
+# ==========================================
+
+# Power Menu (Super + Shift + E)
+
+# Media Keys
+bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+bindsym XF86AudioPause exec --no-startup-id playerctl play-pause
+bindsym Mod1+F1 exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext exec --no-startup-id playerctl next
+bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+
+# Volume & Brightness with Neon Magenta OSD Popups
+bindsym XF86AudioRaiseVolume exec --no-startup-id ~/.config/i3/osd.sh vol-up
+bindsym XF86AudioLowerVolume exec --no-startup-id ~/.config/i3/osd.sh vol-down
+bindsym XF86AudioMute exec --no-startup-id ~/.config/i3/osd.sh vol-mute
+bindsym XF86MonBrightnessUp exec --no-startup-id ~/.config/i3/osd.sh bright-up
+bindsym XF86MonBrightnessDown exec --no-startup-id ~/.config/i3/osd.sh bright-down
+
+# Laptop Extra Keys
+bindsym XF86Tools exec --no-startup-id ~/.config/i3/open_nemo.sh
+bindsym XF86Favorites exec --no-startup-id ~/.config/i3/open_nemo.sh
+bindsym XF86TouchpadToggle exec --no-startup-id ~/.config/i3/touchpad_manual.sh
+
+# ==========================================
+# 3. WINDOW & WORKSPACE MANAGEMENT
+# ==========================================
+
+# Window Actions
+bindsym $mod+q kill
+bindsym Mod1+F4 kill
+bindsym $mod+f fullscreen toggle
+bindsym Mod1+space floating toggle
+bindsym $mod+Shift+space focus mode_toggle
+
+# Focus Windows (Arrow keys or Vim keys)
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Move Windows (Arrow keys or Vim keys)
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# Split Orientation & Layout
+bindsym $mod+b split h
+bindsym $mod+n split v
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+t layout toggle split
+
+# Switch Workspaces (Ctrl + F1..F4 or Super + 1..5)
+bindsym Control+F1 workspace number 1
+bindsym Control+F2 workspace number 2
+bindsym Control+F3 workspace number 3
+bindsym Control+F4 workspace number 4
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+
+# Move Window to Workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+
+# Reload / Restart i3 in place
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+# ==========================================
+# 4. APPEARANCE & WINDOW RULES
+# ==========================================
+
+# Remove title bars (1px neon purple border)
+default_border pixel 1
+default_floating_border pixel 1
+for_window [class="^.*"] border pixel 1
+
+# Window Borders
+# class                 border  backgr. text    indicator child_border
+client.focused          #9D4EDD #080510 #E0E0E0 #C77DFF   #9D4EDD
+client.focused_inactive #3C1E5E #080510 #9D7BB8 #3C1E5E   #3C1E5E
+client.unfocused        #140A21 #080510 #5A3D7A #140A21   #140A21
+client.urgent           #FF2A6D #080510 #FFFFFF #FF2A6D   #FF2A6D
+
+# Floating Window Rules
+for_window [class="Nemo"] floating enable, resize set 950 600, move position center
+for_window [class="copyq"] floating enable, border pixel 2, resize set 800 550, move position center
+for_window [class="Lxappearance"] floating enable, resize set 850 580, move position center
+for_window [class="Pavucontrol"] floating enable, resize set 800 520, move position center
+for_window [class="Arandr"] floating enable, resize set 750 500, move position center
+for_window [class="Nm-connection-editor"] floating enable, move position center
+for_window [class="Emote"] floating enable, move position center
+for_window [window_role="pop-up"] floating enable, move position center
+for_window [window_role="dialog"] floating enable, move position center
+for_window [class="sober_services" title="Servers"] floating enable, move position center, focus
+for_window [class="Gsimplecal"] floating enable, border pixel 2, move position 1710 32, focus
+for_window [class="KeybindCheatsheet"] floating enable, border pixel 2, resize set 780 480, move position center
+for_window [class="LinecastFloat"] floating enable, border pixel 2, resize set 950 620, move position center
+
+# ==========================================
+# 5. AUTOSTART & BAR
+# ==========================================
+
+exec_always --no-startup-id bash -c "pkill -x picom; picom --config ~/.config/i3/picom.conf -b"
+exec_always --no-startup-id killall -q dunst; dunst &
+exec_always --no-startup-id bash -c '[ -x ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/.config/i3/wallpaper.jpg'
+exec_always --no-startup-id xset s off -dpms && xset s noblank
+exec --no-startup-id copyq
+exec --no-startup-id lxqt-policykit-agent
+
+# Blurred Smoked-Glass Panel Bar
+bar {
+    i3bar_command i3bar --transparency
+    position top
+    font pango:Terminus 10
+    tray_output none
+    tray_padding 4
+    status_command i3blocks -c ~/.config/i3blocks/config
+
+    colors {
+        background #080510B3
+        statusline #E0E0E0
+        separator  #5A3D7A
+
+        focused_workspace  #9D4EDD   #9D4EDD33   #C77DFF
+        active_workspace   #5A3D7A   #1D103066   #E0E0E0
+        inactive_workspace #00000000 #00000000   #7B5EA7
+        urgent_workspace   #FF2A6D   #FF2A6D88   #FFFFFF
+    }
+}
+

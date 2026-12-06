@@ -1,0 +1,12 @@
+{
+  "design": "constellation",
+  "clock24": true,
+  "showSeconds": false,
+  "accent": "#c653ff",
+  "blur": 18,
+  "dim": 0.35,
+  "reduceMotion": false,
+  "showUser": true,
+  "favorites": [],
+  "message": ""
+}
