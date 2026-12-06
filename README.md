@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/65a24db0-fc78-4f9b-b33d-bd18a148597c
 * **Live Keybindings Cheatsheet (`Super + ?`):** Automatically parses `~/.config/i3/config` into a searchable floating overlay.
 * **Custom WebView Lockscreen (`mint-lock`):** Includes multiple built-in lockscreen themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) plus a visual theme explorer (`Super + Alt + L`).
 * **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi`, `dunst`, `btop`, and `copyq` configs.
-
+P.S.  the (80) is the /sys/class/power_supply/BAT0/charge_control_end_threshold 
 ## Installation
 
 ```bash
