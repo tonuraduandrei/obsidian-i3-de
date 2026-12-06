@@ -2,6 +2,12 @@
 
 A cohesive, lightweight, desktop-environment-style **i3-wm** setup built around an **AMOLED black (`#080510`)** and **neon purple (`#9D4EDD` / `#C77DFF`)** aesthetic—complete with interactive `i3blocks` popups, a `jgmenu` Control Center, an auto-generated `Super + ?` keybindings cheatsheet, and a custom WebView lockscreen (`mint-lock`).
 
+## Demo
+
+
+https://github.com/user-attachments/assets/65a24db0-fc78-4f9b-b33d-bd18a148597c
+
+
 ## Highlights
 
 * **Smoked-Glass Top Panel (`i3bar` + `i3blocks`):** Interactive modules for Wi-Fi, Weather, Audio, Screen Recording, System Stats, Power, and a `⚙` Settings popup.
