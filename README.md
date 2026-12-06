@@ -19,7 +19,7 @@ https://github.com/user-attachments/assets/65a24db0-fc78-4f9b-b33d-bd18a148597c
 ## Installation
 
 ```bash
-git clone https://github.com
+git clone [https://github.com](https://github.com/tonuraduandrei/obsidian-i3-de.git)
 cd obsidian-i3-de
 ./install.sh
 ```
