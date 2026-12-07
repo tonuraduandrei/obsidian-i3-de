@@ -49,7 +49,16 @@ if [ -d "$REPO_DIR/mint-lock/app" ]; then
     ln -sf "$HOME/.local/share/mint-lock/app/bin/mint-lock" "$HOME/.local/bin/mint-lock"
     chmod +x "$HOME/.local/share/mint-lock/app/bin/mint-lock"
 fi
+echo "==> Configuring passwordless battery charge threshold..."
+GRP=$(getent group wheel >/dev/null && echo wheel || echo sudo)
 
+sudo rm -f /etc/udev/rules.d/99-battery-threshold.rules
+
+sudo tee /etc/tmpfiles.d/battery-threshold.conf >/dev/null <<EOF
+z /sys/class/power_supply/BAT*/charge_control_end_threshold 0664 root $GRP -
+EOF
+
+sudo systemd-tmpfiles --create /etc/tmpfiles.d/battery-threshold.conf 2>/dev/null || true
 # Make all scripts executable
 find "$HOME/.config/i3" "$HOME/.config/i3blocks" "$HOME/.config/jgmenu" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
 find "$HOME/.config/i3" "$HOME/.config/i3blocks" "$HOME/.config/jgmenu" "$HOME/.config/rofi" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
