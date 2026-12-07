@@ -63,5 +63,16 @@ sudo systemd-tmpfiles --create /etc/tmpfiles.d/battery-threshold.conf 2>/dev/nul
 find "$HOME/.config/i3" "$HOME/.config/i3blocks" "$HOME/.config/jgmenu" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
 find "$HOME/.config/i3" "$HOME/.config/i3blocks" "$HOME/.config/jgmenu" "$HOME/.config/rofi" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
 ln -sf "$HOME/.config/i3/wallpaper.jpg" "$HOME/.config/i3/current_wallpaper"
-echo "==> Done! Log out, select 'i3' on your display manager, and log in."
+echo "==> Registering X11 session entry..."
+sudo mkdir -p /usr/share/xsessions
+sudo tee /usr/share/xsessions/obsidian-i3-de.desktop >/dev/null <<EOF
+[Desktop Entry]
+Name=Obsidian i3 DE
+Comment=AMOLED black & neon purple i3 desktop environment
+Exec=i3
+TryExec=i3
+Type=Application
+DesktopNames=i3
+EOF
+echo "==> Done! Log out, select 'Obsidian i3 DE' on your display manager, and log in."
 echo "==> Press Super + ? at any time to open the interactive Keybindings Cheatsheet."
