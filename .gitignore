@@ -1,4 +1,7 @@
 __pycache__/
 config/i3/current_wallpaper
-
-config/i3/current_wallpaper
+config/gtk-3.0/bookmarks
+*.log
+*.bak
+*.backup
+*.save
