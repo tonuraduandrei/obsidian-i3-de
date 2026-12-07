@@ -1,6 +1,6 @@
 # Obsidian i3 DE
 
-A cohesive, lightweight, desktop-environment-style **i3-wm** setup built around an **AMOLED black (`#080510`)** and **neon purple (`#9D4EDD` / `#C77DFF`)** aesthetic—complete with interactive `i3blocks` popups, a `jgmenu` Control Center, an auto-generated `Super + ?` keybindings cheatsheet, and a custom WebView lockscreen (`mint-lock`).
+A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm** setup built around an **AMOLED black (`#080510`)** and **neon purple (`#9D4EDD` / `#C77DFF`)** aesthetic—complete with interactive `i3blocks` popups, a `jgmenu` Control Center, an auto-generated `Super + ?` keybindings cheatsheet, and a custom WebView lockscreen (`mint-lock`).
 
 ## Screenshots
 
@@ -8,15 +8,19 @@ A cohesive, lightweight, desktop-environment-style **i3-wm** setup built around 
 | :---: | :---: |
 | ![Desktop Overview](screenshots/desktop.png) | ![Rofi Wallpaper Switcher](screenshots/wallpaper-menu.png) |
 
+## Supported Distros & Dependencies
+
+* **Automated Installation:** Supported natively across Debian/Ubuntu (`apt`), Arch Linux (`pacman`), and Fedora (`dnf`) via `install.sh`.
+* **Manual / Universal Fallback:** Compatible with any X11 Linux distribution with manual setup instructions.
+
 ## Highlights
 
-* **Smoked-Glass Top Panel (`i3bar` + `i3blocks`):** Interactive modules for Wi-Fi, Weather, Audio, Screen Recording, System Stats, Power, and a `⚙` Settings popup.
+* **Smoked-Glass Top Panel (`i3bar` + `i3blocks`):** Interactive modules for Wi-Fi, Weather, Audio, Screen Recording, Battery, System Stats, Power, and a `⚙` Settings popup.
+* **Interactive Battery & Charge Limit Module:** Displays an ASCII charge bar, percentage, and active charge cap (`(80)`). **Left-click** opens the `jgmenu` power profile selector; **right-click** toggles `/sys/class/power_supply/BAT0/charge_control_end_threshold` between `80%` and `100%` passwordlessly (configured automatically via `systemd-tmpfiles` in `install.sh`, and silently skipped on hardware without charge threshold support).
 * **`jgmenu` Control Center:** Cursor-anchored menus for Appearance (`lxappearance`), Displays (`arandr`), Audio (`pavucontrol`), Network (`nm-connection-editor`), Lockscreen Themes, and a dynamic **Wallpaper Switcher** (`rofi` visual grid scanning `~/Pictures`).
 * **Live Keybindings Cheatsheet (`Super + ?`):** Automatically parses `~/.config/i3/config` into a searchable floating overlay.
 * **Custom WebView Lockscreen (`mint-lock`):** Includes multiple built-in lockscreen themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) plus a visual theme explorer (`Super + Alt + L`).
 * **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi`, `dunst`, `btop`, and `copyq` configs.
-
-*(P.S. the `(80)` in the battery module is `/sys/class/power_supply/BAT0/charge_control_end_threshold`.)*
 
 ## Installation
 
@@ -47,4 +51,3 @@ cd obsidian-i3-de
 | `Super + Shift + H/J/K/L` | Move Window |
 | `Super + 1..5` / `Ctrl + F1..F4` | Switch Workspace |
 | `Super + Shift + R` | Restart i3 in-place |
-
