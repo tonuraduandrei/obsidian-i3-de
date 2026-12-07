@@ -177,16 +177,16 @@ for_window [class="floating-runner"] floating enable, move position center
 # 5. AUTOSTART & BAR
 # ==========================================
 
-exec_always --no-startup-id bash -c "pkill -x picom; picom --config ~/.config/i3/picom.conf -b"
+exec_always --no-startup-id bash -c "killall -q picom; while pgrep -u $UID -x picom >/dev/null; do sleep 0.1; done; picom --config ~/.config/i3/picom.conf -b"
 exec_always --no-startup-id killall -q dunst; dunst &
-exec_always --no-startup-id bash -c '[ -x ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/.config/i3/wallpaper.jpg'
+exec --no-startup-id sh -c '[ -x ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/.config/i3/wallpaper.jpg'
 exec_always --no-startup-id xset s off -dpms && xset s noblank
 exec --no-startup-id copyq
 exec --no-startup-id lxqt-policykit-agent
 
 # Blurred Smoked-Glass Panel Bar
 bar {
-    i3bar_command i3bar --transparency
+    i3bar_command i3bar -t
     position top
     font pango:Terminus 10
     tray_output none

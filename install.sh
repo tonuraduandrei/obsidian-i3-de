@@ -52,6 +52,7 @@ fi
 
 # Make all scripts executable
 find "$HOME/.config/i3" "$HOME/.config/i3blocks" "$HOME/.config/jgmenu" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
-
+find "$HOME/.config/i3" "$HOME/.config/i3blocks" "$HOME/.config/jgmenu" "$HOME/.config/rofi" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
+ln -sf "$HOME/.config/i3/wallpaper.jpg" "$HOME/.config/i3/current_wallpaper"
 echo "==> Done! Log out, select 'i3' on your display manager, and log in."
 echo "==> Press Super + ? at any time to open the interactive Keybindings Cheatsheet."
