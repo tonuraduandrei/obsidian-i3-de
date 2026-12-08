@@ -25,7 +25,7 @@ A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm*
 ## Installation
 
 ```bash
-git clone https://github.com/tonuraduandrei/obsidian-i3-de.git
+git clone https://github.com/tonuraduandrei/obsidian-i3-de.git/tonuraduandrei/obsidian-i3-de.git
 cd obsidian-i3-de
 ./install.sh
 ```
