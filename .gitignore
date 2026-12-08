@@ -11,3 +11,4 @@ config/gtk-3.0/bookmarks
 copyq_tab_*.dat
 copyq.conf.bak
 current_wallpaper
+sync.sh
