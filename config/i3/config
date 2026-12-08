@@ -40,10 +40,10 @@ bindsym Control+Mod1+Shift+r exec --no-startup-id ~/.config/i3/record_toggle.sh
 ## Screenshot Area (Flameshot GUI)
 bindsym --release Print exec --no-startup-id flameshot gui
 
-## Screenshot Fullscreen (Salveaza in ~/Pictures)
+## Screenshot Fullscreen (Saves in ~/Pictures)
 bindsym --release Shift+Print exec --no-startup-id flameshot full -p ~/Pictures
 
-## Screenshot Screen/Window (Copiaza direct in CopyQ/Clipboard)
+## Screenshot Screen/Window (Right in CopyQ to paste)
 bindsym --release Control+Mod1+Sys_Req exec --no-startup-id flameshot screen -c
 
 ## Lock Screen
