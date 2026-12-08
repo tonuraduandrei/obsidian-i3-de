@@ -11,7 +11,7 @@ A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm*
 ## Supported Distros & Dependencies
 
 * **Automated Installation:** Supported natively across Debian/Ubuntu (`apt`), Arch Linux (`pacman`), and Fedora (`dnf`) via `install.sh`.
-* **Manual / Universal Fallback:** Compatible with any X11 Linux distribution with manual setup instructions.
+* **Manual / Universal Fallback:** Compatible with any X11 Linux distribution—see **[DEPENDENCIES.md](DEPENDENCIES.md)** for the full list of required packages.
 
 ## Highlights
 
@@ -20,7 +20,7 @@ A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm*
 * **`jgmenu` Control Center:** Cursor-anchored menus for Appearance (`lxappearance`), Displays (`arandr`), Audio (`pavucontrol`), Network (`nm-connection-editor`), Lockscreen Themes, and a dynamic **Wallpaper Switcher** (`rofi` visual grid scanning `~/Pictures`).
 * **Live Keybindings Cheatsheet (`Super + ?`):** Automatically parses `~/.config/i3/config` into a searchable floating overlay.
 * **Custom WebView Lockscreen (`mint-lock`):** Includes multiple built-in lockscreen themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) plus a visual theme explorer (`Super + Alt + L`).
-* **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi`, `dunst`, `btop`, and `copyq` configs.
+* **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi`, `dunst`, `btop`, and `copyq` (Pure Purple & Neon Magenta) configs.
 
 ## Installation
 
@@ -45,7 +45,7 @@ cd obsidian-i3-de
 | `Super + Ctrl + L` | Lock Screen (`mint-lock`) |
 | `Super + Alt + L` | Lockscreen Theme Explorer |
 | `Super + Shift + E` | Power Menu (`jgmenu`) |
-| `Print` / `Shift + Print` | Area / Fullscreen Screenshot (`maim` + clipboard) |
+| `Print` / `Shift + Print` | Interactive / Fullscreen Screenshot (`flameshot` / `maim`) |
 | `Ctrl + Alt + Shift + R` | Toggle Screen Recording |
 | `Super + H/J/K/L` or Arrows | Focus Window |
 | `Super + Shift + H/J/K/L` | Move Window |

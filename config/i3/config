@@ -18,10 +18,9 @@ bindsym $mod+Return exec --no-startup-id kitty
 ## System Monitor (btop)
 bindsym Control+Shift+Escape exec --no-startup-id kitty --start-as=maximized -e btop
 
-## Clipboard Manager (GPaste)
-set $clipboard /usr/libexec/gpaste/gpaste-ui
-bindsym $mod+v exec --no-startup-id $clipboard
-bindsym Menu exec --no-startup-id $clipboard
+## Clipboard Manager (CopyQ)
+bindsym $mod+v exec --no-startup-id copyq toggle
+bindsym Menu exec --no-startup-id copyq toggle
 
 ## File Manager (Nemo)
 bindsym $mod+e exec --no-startup-id nemo
@@ -38,14 +37,14 @@ bindsym $mod+Shift+slash exec --no-startup-id ~/.config/i3/cheatsheet.sh
 ## Toggle Screen Recording
 bindsym Control+Mod1+Shift+r exec --no-startup-id ~/.config/i3/record_toggle.sh
 
-## Screenshot Area
-bindsym --release Print exec --no-startup-id env GTK_THEME=Adwaita-AMOLED gnome-screenshot -a
+## Screenshot Area (Flameshot GUI)
+bindsym --release Print exec --no-startup-id flameshot gui
 
-## Screenshot Fullscreen
-bindsym --release Shift+Print exec --no-startup-id env GTK_THEME=Adwaita-AMOLED gnome-screenshot
+## Screenshot Fullscreen (Salveaza in ~/Pictures)
+bindsym --release Shift+Print exec --no-startup-id flameshot full -p ~/Pictures
 
-## Screenshot Window
-bindsym --release Control+Mod1+Sys_Req exec --no-startup-id env GTK_THEME=Adwaita-AMOLED gnome-screenshot -w
+## Screenshot Screen/Window (Copiaza direct in CopyQ/Clipboard)
+bindsym --release Control+Mod1+Sys_Req exec --no-startup-id flameshot screen -c
 
 ## Lock Screen
 bindsym $mod+Control+l exec --no-startup-id ~/.local/bin/mint-lock lock
@@ -160,6 +159,7 @@ client.urgent           #FF2A6D #080510 #FFFFFF #FF2A6D   #FF2A6D
 # Floating Window Rules
 for_window [class="Nemo"] floating enable, resize set 950 600, move position center
 for_window [class="copyq"] floating enable, border pixel 2, resize set 800 550, move position center
+for_window [class="flameshot"] floating enable
 for_window [class="Lxappearance"] floating enable, resize set 850 580, move position center
 for_window [class="Pavucontrol"] floating enable, resize set 800 520, move position center
 for_window [class="Arandr"] floating enable, resize set 750 500, move position center
@@ -182,7 +182,9 @@ exec_always --no-startup-id killall -q dunst; dunst &
 exec --no-startup-id sh -c '[ -x ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/.config/i3/wallpaper.jpg'
 exec_always --no-startup-id xset s off -dpms && xset s noblank
 exec --no-startup-id copyq
+exec --no-startup-id flameshot
 exec --no-startup-id lxqt-policykit-agent
+exec_always --no-startup-id killall -q csd-media-keys
 
 # Blurred Smoked-Glass Panel Bar
 bar {

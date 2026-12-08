@@ -5,3 +5,9 @@ config/gtk-3.0/bookmarks
 *.bak
 *.backup
 *.save
+
+# Runtime logs, symlinks, and clipboard history
+*.log
+copyq_tab_*.dat
+copyq.conf.bak
+current_wallpaper
