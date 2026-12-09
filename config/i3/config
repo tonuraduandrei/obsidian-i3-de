@@ -177,7 +177,7 @@ for_window [class="floating-runner"] floating enable, move position center
 # 5. AUTOSTART & BAR
 # ==========================================
 
-exec_always --no-startup-id bash -c "killall -q picom; while pgrep -u $UID -x picom >/dev/null; do sleep 0.1; done; picom --config ~/.config/i3/picom.conf -b"
+exec_always --no-startup-id bash -c "flock -n /tmp/picom-start.lock bash -c 'killall -q picom; while pgrep -u $UID -x picom >/dev/null; do sleep 0.1; done; sleep 0.3; picom --config ~/.config/i3/picom.conf -b'"
 exec_always --no-startup-id killall -q dunst; dunst &
 exec --no-startup-id sh -c '[ -x ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/.config/i3/wallpaper.jpg'
 exec_always --no-startup-id xset s off -dpms && xset s noblank

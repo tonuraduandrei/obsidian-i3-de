@@ -26,10 +26,10 @@ signal=14
 color=#B388EB
 
 # 3. Bluetooth (Left-click: jgmenu, Right-click: Toggle Bluetooth)
-[bluetooth]
-command=bash -c 'case $BLOCK_BUTTON in 1) setsid -f ~/.config/jgmenu/scripts/bluetoothmenu.sh >/dev/null 2>&1 ;; 3) if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then bluetoothctl power off >/dev/null 2>&1; else bluetoothctl power on >/dev/null 2>&1; fi; pkill -RTMIN+13 i3blocks ;; esac; if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then INFO=$(bluetoothctl info 2>/dev/null); DEV=$(echo "$INFO" | awk -F": " "/Name:/ {print \$2; exit}"); BAT=$(echo "$INFO" | awk -F"[()]" "/Battery Percentage:/ {print \$2; exit}"); if [ -n "$DEV" ]; then [ -n "$BAT" ] && OUT="BT: $DEV ($BAT%)" || OUT="BT: $DEV"; printf "%s\n%s\n#9D4EDD\n" "$OUT" "$OUT"; else printf "BT: ON\nBT: ON\n#B388EB\n"; fi; else printf "BT: OFF\nBT: OFF\n#5A3D7A\n"; fi'
-interval=15
-signal=13
+# [bluetooth]
+# command=bash -c 'case $BLOCK_BUTTON in 1) setsid -f ~/.config/jgmenu/scripts/bluetoothmenu.sh >/dev/null 2>&1 ;; 3) if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then bluetoothctl power off >/dev/null 2>&1; else bluetoothctl power on >/dev/null 2>&1; fi; pkill -RTMIN+13 i3blocks ;; esac; if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then INFO=$(bluetoothctl info 2>/dev/null); DEV=$(echo "$INFO" | awk -F": " "/Name:/ {print \$2; exit}"); BAT=$(echo "$INFO" | awk -F"[()]" "/Battery Percentage:/ {print \$2; exit}"); if [ -n "$DEV" ]; then [ -n "$BAT" ] && OUT="BT: $DEV ($BAT%)" || OUT="BT: $DEV"; printf "%s\n%s\n#9D4EDD\n" "$OUT" "$OUT"; else printf "BT: ON\nBT: ON\n#B388EB\n"; fi; else printf "BT: OFF\nBT: OFF\n#5A3D7A\n"; fi'
+# interval=15
+# signal=13
 
 # 4. Network (Left-click: jgmenu, Right-click: Toggle Wi-Fi)
 [network]
@@ -49,7 +49,9 @@ interval=1
 color=#9D4EDD
 
 [power]
-command=bash -c '[[ "$BLOCK_BUTTON" == "1" ]] && setsid -f ~/.config/jgmenu/scripts/powermenu.sh >/dev/null 2>&1; echo "[PWR]"'
-interval=once
+command=bash -c '[[ "$BLOCK_BUTTON" == "1" ]] && setsid -f ~/.config/jgmenu/scripts/powermenu.sh >/dev/null 2>&1; if [[ -f /var/run/reboot-required ]] || { command -v dnf >/dev/null 2>&1 && { dnf needs-restarting -r >/dev/null 2>&1; [[ $? -eq 1 ]]; }; } || { command -v pacman >/dev/null 2>&1 && [[ ! -d "/usr/lib/modules/$(uname -r)" ]]; }; then echo "[PWR (!)]"; else echo "[PWR]"; fi'
+interval=60
 color=#FF2A6D
+
+
 

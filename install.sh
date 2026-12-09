@@ -72,13 +72,15 @@ if [ -f /usr/share/xsessions/lxqt.desktop ]; then
     sudo mv /usr/share/xsessions/lxqt.desktop /usr/share/xsessions/lxqt.desktop.disabled
 fi
 
-#bluetooth
+# Bluetooth
 echo "==> Configuring Bluetooth daemon (radio off at boot)..."
 sudo mkdir -p /etc/bluetooth
 if [ -f /etc/bluetooth/main.conf ]; then
-    sudo sed -i 's/^#\?Experimental = .*/Experimental = true/' /etc/bluetooth/main.conf
-    if grep -q "^#\?AutoEnable=" /etc/bluetooth/main.conf; then
-        sudo sed -i 's/^#\?AutoEnable=.*/AutoEnable=false/' /etc/bluetooth/main.conf
+    sudo sed -i 's/^#\s*Experimental\s*=.*/Experimental = true/' /etc/bluetooth/main.conf
+    if grep -q "^#\s*AutoEnable\s*=" /etc/bluetooth/main.conf; then
+        sudo sed -i 's/^#\s*AutoEnable\s*=.*/AutoEnable=false/' /etc/bluetooth/main.conf
+    elif grep -q "^\[Policy\]" /etc/bluetooth/main.conf; then
+        sudo sed -i '/^\[Policy\]/a AutoEnable=false' /etc/bluetooth/main.conf
     else
         printf "\n[Policy]\nAutoEnable=false\n" | sudo tee -a /etc/bluetooth/main.conf >/dev/null
     fi
