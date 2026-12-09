@@ -1,4 +1,4 @@
-# Obsidian i3 DE [![License: MIT](https://shields.io)](LICENSE)
+# Obsidian i3 DE
 
 A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm** setup built around an **AMOLED black (`#080510`)** and **neon purple (`#9D4EDD` / `#C77DFF`)** aesthetic—complete with interactive `i3blocks` popups, a `jgmenu` Control Center, an auto-generated `Super + ?` keybindings cheatsheet, and a custom WebView lockscreen (`mint-lock`).
 
