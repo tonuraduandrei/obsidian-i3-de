@@ -34,6 +34,8 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`lxqt-policykit`** — PolicyKit authentication agent for GUI privilege prompts
 * **`playerctl`** — Media player controller (play/pause/next/prev keys)
 * **`brightnessctl`** — Backlight and screen brightness control
+* **`bluez`** (`bluez` + `bluez-utils` on Arch) — Official Linux Bluetooth protocol stack and `bluetoothctl` CLI for the lightweight Bluetooth menu
+
 
 ## Python & WebKit (For Cheatsheet & `mint-lock`)
 * **`python3`** — Python 3 runtime
