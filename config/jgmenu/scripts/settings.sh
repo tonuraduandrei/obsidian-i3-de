@@ -16,7 +16,6 @@ fi
 jgmenu --simple <<'JGEOF'
 [A] Appearance and Themes,lxappearance
 [D] Display and Monitors,arandr
-[V] Audio Mixer,pavucontrol
 [N] Network and VPN,nm-connection-editor
 [L] Lockscreen Themes,gtk-launch mint-lock-explorer
 ^sep()

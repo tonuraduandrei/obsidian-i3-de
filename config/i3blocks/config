@@ -12,11 +12,12 @@ command=bash -c '[[ "$BLOCK_BUTTON" == "1" ]] && ~/.config/i3/record_toggle.sh >
 interval=1
 signal=11
 
-# 1. ASCII Volume Bar (Left-click: Mute, Scroll: +/- 5%, Signal 10)
+# 1. ASCII Volume Bar (Left: jgmenu, Right: Mute, Signal 10)
 [volume]
-command=bash -c 'case $BLOCK_BUTTON in 1) pactl set-sink-mute @DEFAULT_SINK@ toggle ;; 4) CUR=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po "[0-9]+(?=%)" | head -n 1); [ "${CUR:-0}" -lt 100 ] && pactl set-sink-volume @DEFAULT_SINK@ +5% ;; 5) pactl set-sink-volume @DEFAULT_SINK@ -5% ;; esac; M=$(pactl get-sink-mute @DEFAULT_SINK@ | awk "{print \$2}"); V=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po "[0-9]+(?=%)" | head -n 1); DV=$((V > 100 ? 100 : V)); F=$((DV / 10)); E=$((10 - F)); B=$(printf "%${F}s" | tr " " "#")$(printf "%${E}s" | tr " " "-"); if [[ "$M" == "yes" ]]; then printf "VOL [---MUTE---] %s%%\nVOL [---MUTE---] %s%%\n#5A3D7A\n" "$V" "$V"; else printf "VOL [%s] %s%%\nVOL [%s] %s%%\n#9D4EDD\n" "$B" "$V" "$B" "$V"; fi'
+command=bash -c 'case $BLOCK_BUTTON in 1) ~/.config/jgmenu/scripts/volumemenu.sh >/dev/null 2>&1 & ;; 3) pactl set-sink-mute @DEFAULT_SINK@ toggle ;; esac; S=$(pactl get-default-sink); P=$(pactl list sinks | sed -n "/Name: $S/,/^Sink #/p" | grep -i "Active Port:"); if [[ "$S" == *"bluez"* ]]; then L="d-b"; elif echo "$P" | grep -qi "headphone"; then L="q-p"; else L="VOL"; fi; M=$(pactl get-sink-mute @DEFAULT_SINK@ | awk "{print \$2}"); V=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -Po "[0-9]+(?=%)" | head -n 1); DV=$((V > 100 ? 100 : V)); F=$((DV / 10)); E=$((10 - F)); B=$(printf "%${F}s" | tr " " "#")$(printf "%${E}s" | tr " " "-"); if [[ "$M" == "yes" ]]; then printf "%s [---MUTE---] %s%%\n%s [---MUTE---] %s%%\n#5A3D7A\n" "$L" "$V" "$L" "$V"; else printf "%s [%s] %s%%\n%s [%s] %s%%\n#9D4EDD\n" "$L" "$B" "$V" "$L" "$B" "$V"; fi'
 interval=5
 signal=10
+
 
 # 2. Weather (Left-click: notification details; Right-click: jgmenu)
 [weather]
