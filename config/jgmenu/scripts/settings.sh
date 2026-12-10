@@ -20,6 +20,7 @@ jgmenu --simple <<'JGEOF'
 [N] Network and VPN,nm-connection-editor
 [L] Lockscreen Themes,gtk-launch mint-lock-explorer
 ^sep()
+[M] Maintenance,^pipe(~/.config/jgmenu/scripts/system-maintenance.sh)
 [B] Change Menu,^pipe(~/.config/jgmenu/scripts/barblocks.sh)
 [W] Wallpapers,~/.config/rofi/scripts/wallpaper.sh
 [R] Reload i3 Config,i3-msg reload

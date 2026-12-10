@@ -8,8 +8,8 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`xfonts-terminus` (`terminus-font`)** — Bitmap font used for the top panel
 
 ## Launchers, Menus & Compositor
-* **`rofi`** — Application launcher and custom power/window menus
-* **`jgmenu`** — Right-click desktop context menu
+* **`rofi`** — Application launcher, wallpaper grid, and graphical `sudo` password prompt
+* **`jgmenu`** — Cursor-anchored Control Center and panel popups
 * **`picom`** — X11 compositor for transparency, fading, and blur
 * **`dunst`** — Lightweight notification daemon
 * **`feh`** — Wallpaper setter
@@ -31,14 +31,11 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`pavucontrol`** — PulseAudio/PipeWire volume control GUI
 * **`arandr`** — Visual XRandR display layout editor
 * **`network-manager-gnome` (`network-manager-applet`)** — System tray network applet (`nm-applet`)
-* **`lxqt-policykit`** — PolicyKit authentication agent for GUI privilege prompts
 * **`playerctl`** — Media player controller (play/pause/next/prev keys)
 * **`brightnessctl`** — Backlight and screen brightness control
 * **`bluez`** (`bluez` + `bluez-utils` on Arch) — Official Linux Bluetooth protocol stack and `bluetoothctl` CLI for the lightweight Bluetooth menu
-
 
 ## Python & WebKit (For Cheatsheet & `mint-lock`)
 * **`python3`** — Python 3 runtime
 * **`python3-gi` (`python-gobject`)** — GObject Introspection bindings for GTK
 * **`gir1.2-webkit2-4.1` (`webkit2gtk-4.1`)** — WebKitGTK engine used by the interactive cheatsheet and lock screen
-

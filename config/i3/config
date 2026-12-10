@@ -172,19 +172,20 @@ for_window [class="Gsimplecal"] floating enable, border pixel 2, move position 1
 for_window [class="KeybindCheatsheet"] floating enable, border pixel 2, resize set 780 480, move position center
 for_window [class="LinecastFloat"] floating enable, border pixel 2, resize set 950 620, move position center
 for_window [class="floating-runner"] floating enable, move position center
+for_window [class="obsidian-float"] floating enable, resize set 900 550, move position center
 
 # ==========================================
 # 5. AUTOSTART & BAR
 # ==========================================
 
-exec_always --no-startup-id bash -c "flock -n /tmp/picom-start.lock bash -c 'killall -q picom; while pgrep -u $UID -x picom >/dev/null; do sleep 0.1; done; sleep 0.3; picom --config ~/.config/i3/picom.conf -b'"
+exec --no-startup-id pgrep -x picom >/dev/null || picom --config ~/.config/i3/picom.conf -b
 exec_always --no-startup-id killall -q dunst; dunst &
 exec --no-startup-id sh -c '[ -x ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/.config/i3/wallpaper.jpg'
 exec_always --no-startup-id xset s off -dpms && xset s noblank
 exec --no-startup-id copyq
 exec --no-startup-id flameshot
-exec --no-startup-id lxqt-policykit-agent
 exec_always --no-startup-id killall -q csd-media-keys
+
 
 # Blurred Smoked-Glass Panel Bar
 bar {

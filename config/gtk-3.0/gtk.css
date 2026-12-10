@@ -20,3 +20,58 @@ button:checked, button:active {
 scrollbar slider:hover {
     background-color: #C77DFF;
 }
+
+/* Polkit (pkexec) Authentication Dialog */
+dialog.background,
+messagedialog.background {
+    background-color: #080510;
+    color: #FFFFFF;
+    border: 1px solid #9D4EDD;
+}
+
+dialog headerbar,
+messagedialog headerbar {
+    background-color: #080510;
+    color: #C77DFF;
+    border-bottom: 1px solid #3C1E5E;
+}
+
+dialog entry,
+messagedialog entry {
+    background-color: #0F091C;
+    color: #FFFFFF;
+    border: 1px solid #3C1E5E;
+    caret-color: #C77DFF;
+}
+
+dialog entry:focus,
+messagedialog entry:focus {
+    border-color: #9D4EDD;
+    box-shadow: inset 0 0 0 1px #9D4EDD;
+}
+
+dialog button,
+messagedialog button {
+    background-color: #0F091C;
+    color: #FFFFFF;
+    border: 1px solid #3C1E5E;
+}
+
+dialog button:hover,
+messagedialog button:hover {
+    border-color: #C77DFF;
+    background-color: #1A0F30;
+}
+
+dialog button.suggested-action,
+messagedialog button.suggested-action {
+    background-color: #9D4EDD;
+    color: #FFFFFF;
+    border-color: #C77DFF;
+}
+
+dialog button.suggested-action:hover,
+messagedialog button.suggested-action:hover {
+    background-color: #C77DFF;
+    color: #080510;
+}

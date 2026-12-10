@@ -9,23 +9,24 @@ if command -v apt >/dev/null 2>&1; then
     sudo apt update
     sudo apt install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
-        network-manager-gnome lxqt-policykit playerctl brightnessctl \
+        network-manager-gnome playerctl brightnessctl \
         xfonts-terminus python3 python3-gi gir1.2-webkit2-4.1 bluez
 elif command -v pacman >/dev/null 2>&1; then
     sudo pacman -Syu --needed --noconfirm i3-wm i3blocks jgmenu rofi kitty btop \
         picom dunst feh nemo flameshot maim slop xdotool xclip copyq lxappearance \
-        pavucontrol arandr network-manager-applet lxqt-policykit playerctl \
+        pavucontrol arandr network-manager-applet playerctl \
         brightnessctl terminus-font python python-gobject webkit2gtk-4.1 \
         bluez bluez-utils
 elif command -v dnf >/dev/null 2>&1; then
     sudo dnf install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
-        network-manager-applet lxqt-policykit playerctl brightnessctl \
+        network-manager-applet playerctl brightnessctl \
         terminus-fonts python3 python3-gobject webkit2gtk4.1 bluez
 else
     echo "Unsupported package manager. Please install dependencies manually from DEPENDENCIES.md."
     exit 1
 fi
+
 echo "==> Backing up existing configs to $BACKUP_DIR..."
 mkdir -p "$BACKUP_DIR" "$HOME/.config" "$HOME/.local/share/themes" "$HOME/.local/share/icons"
 
@@ -66,12 +67,6 @@ sudo systemd-tmpfiles --create /etc/tmpfiles.d/battery-threshold.conf 2>/dev/nul
 find "$HOME/.config/i3" "$HOME/.config/i3blocks" "$HOME/.config/jgmenu" "$HOME/.config/rofi" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
 ln -sf "$HOME/.config/i3/wallpaper.jpg" "$HOME/.config/i3/current_wallpaper"
 
-echo "==> Cleaning up extra X11 session entries..."
-# Hide unwanted lxqt session pulled in by lxqt-policykit on Debian/Mint
-if [ -f /usr/share/xsessions/lxqt.desktop ]; then
-    sudo mv /usr/share/xsessions/lxqt.desktop /usr/share/xsessions/lxqt.desktop.disabled
-fi
-
 # Bluetooth
 echo "==> Configuring Bluetooth daemon (radio off at boot)..."
 sudo mkdir -p /etc/bluetooth
@@ -96,3 +91,4 @@ sudo rm -f /usr/share/xsessions/obsidian-i3-de.desktop
 
 echo "==> Done! Log out, select 'i3' on your display manager, and log in."
 echo "==> Press Super + ? at any time to open the interactive Keybindings Cheatsheet."
+
