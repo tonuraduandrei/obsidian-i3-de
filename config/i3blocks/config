@@ -2,12 +2,12 @@ separator=true
 separator_block_width=16
 
 # Keybinds Cheatsheet Button (Left-click: Open Cheatsheet)
-[cheatsheet]
-full_text=[?]
-short_text=[?]
-color=#C77DFF
-command=bash -c '[[ "${BLOCK_BUTTON:-}" == "1" ]] && setsid -f ~/.config/i3/cheatsheet.sh >/dev/null 2>&1; printf "[?]\n[?]\n#C77DFF\n"'
-interval=once
+# [cheatsheet]
+# full_text=[?]
+# short_text=[?]
+# color=#C77DFF
+# command=bash -c '[[ "${BLOCK_BUTTON:-}" == "1" ]] && setsid -f ~/.config/i3/cheatsheet.sh >/dev/null 2>&1; printf "[?]\n[?]\n#C77DFF\n"'
+# interval=once
 
 [settings]
 command=~/.config/jgmenu/scripts/settings.sh

@@ -176,7 +176,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="tips">
       <div class="tip">
         <div class="tip-title">Launch Anything</div>
-        <div class="tip-desc">Press <kbd>Super</kbd> + <kbd>D</kbd> to search apps, or click the bar menus at the top.</div>
+        <div class="tip-desc">Press <kbd>Super</kbd> + <kbd>R</kbd> to search apps, or click the bar menus at the top.</div>
       </div>
       <div class="tip">
         <div class="tip-title">Control Your Bar</div>
