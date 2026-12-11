@@ -13,7 +13,7 @@ function get_category(c,    s) {
     sub(/^exec[[:space:]]+(--no-startup-id[[:space:]]+)?/, "", s)
     gsub(/^["\047]|["\047]$/, "", s)
 
-    if (s ~ /btop|kitty|copyq|nemo|Emote|rofi|cheatsheet|record_toggle|flameshot/) return "[Apps]"
+    if (s ~ /btop|kitty|copyq|nemo|Emote|rofi|cheatsheet|record_toggle|simplescreenrecorder|flameshot/) return "[Apps]"
     if (s ~ /playerctl|vol-up|vol-down|vol-mute/) return "[Media]"
     if (s ~ /workspace/) return "[Workspace]"
     if (s ~ /^(kill|fullscreen|floating|focus|move|split|layout)/) return "[Window]"
@@ -34,6 +34,7 @@ function humanize(c,    s) {
     if (s ~ /rofi -show drun/) return "App Launcher"
     if (s ~ /cheatsheet\.sh/) return "Keybinds Cheatsheet"
     if (s ~ /record_toggle\.sh/) return "Toggle Screen Recording"
+    if (s ~ /simplescreenrecorder/) return "Screen Recorder GUI (SimpleScreenRecorder)"
     if (s ~ /flameshot gui/) return "Screenshot Area (Flameshot GUI)"
     if (s ~ /flameshot full/) return "Screenshot Fullscreen (Saves in ~/Pictures)"
     if (s ~ /flameshot screen/) return "Screenshot Screen/Window (Copy to Clipboard)"
@@ -136,6 +137,7 @@ function humanize(c,    s) {
     styled_cat = "<span color=\"#C77DFF\" weight=\"bold\">" cat "</span>" pad
 
     printf "%s\t%s%-26s <span color=\"#7B5EA7\">-&gt;</span>  %s\t%s\n", cat, styled_cat, key, label, cmd
+    desc = ""
     next
 }
 

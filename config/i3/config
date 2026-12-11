@@ -173,6 +173,7 @@ for_window [class="KeybindCheatsheet"] floating enable, border pixel 2, resize s
 for_window [class="LinecastFloat"] floating enable, border pixel 2, resize set 950 620, move position center
 for_window [class="floating-runner"] floating enable, move position center
 for_window [class="obsidian-float"] floating enable, resize set 900 550, move position center
+for_window [title="Obsidian i3 Welcome"] floating enable, border none, move position center
 
 # ==========================================
 # 5. AUTOSTART & BAR
@@ -185,7 +186,7 @@ exec_always --no-startup-id xset s off -dpms && xset s noblank
 exec --no-startup-id copyq
 exec --no-startup-id flameshot
 exec_always --no-startup-id killall -q csd-media-keys
-
+exec --no-startup-id ~/.config/i3/welcome.py
 
 # Blurred Smoked-Glass Panel Bar
 bar {

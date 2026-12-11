@@ -1,6 +1,6 @@
 # Obsidian i3 DE
 
-A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm** setup built around an **AMOLED black (`#080510`)** and **neon purple (`#9D4EDD` / `#C77DFF`)** aesthetic—complete with interactive `i3blocks` popups, a `jgmenu` Control Center, an auto-generated `Super + ?` keybindings cheatsheet, and a custom WebView lockscreen (`mint-lock`).
+A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm** setup built around an **AMOLED black (`#080510`)** and **neon purple (`#9D4EDD` / `#C77DFF`)** aesthetic—designed to be **mouse-friendly for newcomers** and **keyboard-driven for power users**. Complete with interactive `i3blocks` popups, a `jgmenu` Control Center, a First-Boot Welcome & Quick-Start app, an auto-generated `Super + ?` keybindings cheatsheet, and a custom WebView lockscreen (`mint-lock`).
 
 ## Screenshots
 
@@ -10,18 +10,22 @@ A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm*
 
 ## Supported Distros & Dependencies
 
-* **Automated Installation:** Supported natively across Debian/Ubuntu (`apt`), Arch Linux (`pacman`), and Fedora (`dnf`) via `install.sh`.
+* **Automated Installation:** Supported natively across Debian/Ubuntu/Mint (`apt`), Arch Linux (`pacman`), and Fedora (`dnf`) via `install.sh`.
 * **Manual / Universal Fallback:** Compatible with any X11 Linux distribution—see **[DEPENDENCIES.md](DEPENDENCIES.md)** for the full list of required packages.
 
 ## Highlights
 
-* **Smoked-Glass Top Panel (`i3bar` + `i3blocks`):** Interactive modules for Wi-Fi, Weather, Audio, Screen Recording, Battery, System Stats, Power, and a `⚙` Settings popup.
+* **First-Boot Welcome & Quick-Start Hub (`welcome.py`):** Automatically greets new users on first login with a styled WebKit2 onboarding window featuring one-click launchers (Keybinds, Settings, Bar Modules, Wallpapers, Displays, Appearance, and Screen Recorder) plus a persistent *"Show this welcome screen on startup"* toggle.
+* **Smoked-Glass Top Panel (`i3bar` + `i3blocks`):** Interactive modules for Wi-Fi, Weather, Audio, Screen Recording, Battery, System Stats, Power, `[?]` Live Keybinds, and a `[⚙]` Settings popup (**left-click `[⚙]`** for the Control Center; **right-click `[⚙]`** to show, hide, or reorder bar modules live).
+* **Dual Screen Recording (CLI VA-API + GUI):**
+  * **Keyboard / Instant (`Ctrl + Alt + Shift + R`):** Zero-bloat `ffmpeg` capture with automatic Intel VA-API hardware acceleration (and `libx264` fallback), a live `● REC 00:00` timer in `i3blocks` (left-click to stop, right-click to open `~/Videos`), and clickable `dunst` notifications that open `~/Videos` directly in Nemo.
+  * **Beginner GUI (`SimpleScreenRecorder`):** Included out of the box for users who prefer a visual capture and audio-routing wizard.
 * **Interactive Battery & Charge Limit Module:** Displays an ASCII charge bar, percentage, and active charge cap (`(80)`). **Left-click** opens the `jgmenu` power profile selector; **right-click** toggles `/sys/class/power_supply/BAT0/charge_control_end_threshold` between `80%` and `100%` passwordlessly (configured automatically via `systemd-tmpfiles` in `install.sh`, and silently skipped on hardware without charge threshold support).
-* **`jgmenu` Control Center:** Cursor-anchored menus for Appearance (`lxappearance`), Displays (`arandr`), Audio (`pavucontrol`), Network (`nm-connection-editor`), Lockscreen Themes, and a dynamic **Wallpaper Switcher** (`rofi` visual grid scanning `~/Pictures`).
-* **Distro-Agnostic System Maintenance & `rofi` Sudo Helper:** Includes a `[M] Maintenance` submenu inside `⚙` Settings with one-click **Update All** (`apt`, `pacman`/`yay`/`paru`, `dnf`, `zypper`, `flatpak`, and `pipx` inside a floating `kitty` window) and **Deep Clean** (cache, logs, crash reports, and Trash purge)—authenticated natively via a lightweight, zero-dependency `rofi` password prompt (`~/.config/rofi/scripts/sudo.sh`) with no external Polkit agent required.
+* **`jgmenu` Control Center:** Cursor-anchored menus for Welcome & Help, Appearance (`lxappearance`), Displays (`arandr`), Audio (`pavucontrol`), Network (`nm-connection-editor`), Lockscreen Themes, live Bar Module management, and a dynamic **Wallpaper Switcher** (`rofi` visual grid scanning `~/Pictures`).
+* **Distro-Agnostic System Maintenance & `rofi` Sudo Helper:** Includes a `[M] Maintenance` submenu inside `[⚙]` Settings with one-click **Update All** (`apt`, `pacman`/`yay`/`paru`, `dnf`, `zypper`, `flatpak`, and `pipx` inside a floating `kitty` window) and **Deep Clean** (cache, logs, crash reports, and Trash purge)—authenticated natively via a lightweight, zero-dependency `rofi` password prompt (`~/.config/rofi/scripts/sudo.sh`) with no external Polkit agent required.
 * **Smart Reboot Indicator (`[PWR (!)]`):** Automatically detects pending kernel or core library updates across Debian/Ubuntu/Mint (`/var/run/reboot-required`), Fedora (`dnf needs-restarting`), and Arch (`/usr/lib/modules`), highlighting `[PWR]` as `[PWR (!)]` and adding a `[!] REBOOT REQUIRED` banner inside the `jgmenu` Power Menu.
 * **Lightweight `bluez` Bluetooth Menu:** Pure `bluetoothctl`-powered `jgmenu` controls for toggling radio power, scanning, pairing, and viewing connected device battery levels (`Experimental = true`), configured with `AutoEnable=false` to conserve battery at boot.
-* **Live Keybindings Cheatsheet (`Super + ?`):** Automatically parses `~/.config/i3/config` into a searchable floating overlay.
+* **Live Keybindings Cheatsheet (`Super + ?` or `[?]` in Bar):** Automatically parses `~/.config/i3/config` into a searchable floating overlay—press **Enter** on any entry to run the command immediately.
 * **Custom WebView Lockscreen (`mint-lock`):** Includes multiple built-in lockscreen themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) plus a visual theme explorer (`Super + Alt + L`).
 * **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi`, `dunst`, `btop`, and `copyq` (Pure Purple & Neon Magenta) configs.
 
@@ -39,8 +43,8 @@ cd obsidian-i3-de
 
 | Shortcut | Action |
 | :--- | :--- |
-| `Super + ?` | Open searchable Keybindings Cheatsheet |
-| `Super + R` | App Launcher (`rofi`) |
+| `Super + ?` | Open searchable Keybindings Cheatsheet (also clickable `[?]` in bar) |
+| `Super + D` | App Launcher (`rofi`) |
 | `Super + Enter` / `Ctrl + Alt + T` | Open Terminal (`kitty`) |
 | `Super + E` | File Manager (`nemo`) |
 | `Super + V` | Clipboard Manager (`copyq`) |
@@ -49,7 +53,7 @@ cd obsidian-i3-de
 | `Super + Alt + L` | Lockscreen Theme Explorer |
 | `Super + Shift + E` | Power Menu (`jgmenu`) |
 | `Print` / `Shift + Print` | Interactive / Fullscreen Screenshot (`flameshot` / `maim`) |
-| `Ctrl + Alt + Shift + R` | Toggle Screen Recording |
+| `Ctrl + Alt + Shift + R` | Toggle Screen Recording (`ffmpeg` VA-API / `x264`) |
 | `Super + H/J/K/L` or Arrows | Focus Window |
 | `Super + Shift + H/J/K/L` | Move Window |
 | `Super + 1..5` / `Ctrl + F1..F4` | Switch Workspace |

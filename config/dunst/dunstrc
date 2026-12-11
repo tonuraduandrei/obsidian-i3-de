@@ -11,6 +11,7 @@
     timeout = 4
     sort = yes
     notification_limit = 3
+    mouse_left_click = do_action, close_current
 
 [osd]
     appname = "osd"

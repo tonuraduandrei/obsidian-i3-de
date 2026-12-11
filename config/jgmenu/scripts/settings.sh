@@ -14,6 +14,8 @@ if [ "$BLOCK_BUTTON" != "1" ] && [ "$1" != "--open" ]; then
 fi
 
 jgmenu --simple <<'JGEOF'
+[H] Welcome and Help,setsid -f ~/.config/i3/welcome.py --force
+^sep()
 [A] Appearance and Themes,lxappearance
 [D] Display and Monitors,arandr
 [N] Network and VPN,nm-connection-editor
@@ -21,7 +23,7 @@ jgmenu --simple <<'JGEOF'
 ^sep()
 [M] Maintenance,^pipe(~/.config/jgmenu/scripts/system-maintenance.sh)
 [B] Change Menu,^pipe(~/.config/jgmenu/scripts/barblocks.sh)
-[W] Wallpapers,~/.config/rofi/scripts/wallpaper.sh
+[W] Wallpapers,setsid -f ~/.config/rofi/scripts/wallpaper.sh
 [R] Reload i3 Config,i3-msg reload
 JGEOF
 

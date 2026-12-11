@@ -10,18 +10,22 @@ if command -v apt >/dev/null 2>&1; then
     sudo apt install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-gnome playerctl brightnessctl \
-        xfonts-terminus python3 python3-gi gir1.2-webkit2-4.1 bluez
+        xfonts-terminus python3 python3-gi gir1.2-webkit2-4.1 bluez \
+        ffmpeg simplescreenrecorder libnotify-bin xdg-utils x11-xserver-utils
+    sudo apt install -y intel-media-va-driver 2>/dev/null || true
 elif command -v pacman >/dev/null 2>&1; then
     sudo pacman -Syu --needed --noconfirm i3-wm i3blocks jgmenu rofi kitty btop \
         picom dunst feh nemo flameshot maim slop xdotool xclip copyq lxappearance \
         pavucontrol arandr network-manager-applet playerctl \
         brightnessctl terminus-font python python-gobject webkit2gtk-4.1 \
-        bluez bluez-utils
+        bluez bluez-utils ffmpeg simplescreenrecorder libnotify xdg-utils xorg-xrandr
+    sudo pacman -S --needed --noconfirm intel-media-driver 2>/dev/null || true
 elif command -v dnf >/dev/null 2>&1; then
     sudo dnf install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-applet playerctl brightnessctl \
-        terminus-fonts python3 python3-gobject webkit2gtk4.1 bluez
+        terminus-fonts python3 python3-gobject webkit2gtk4.1 bluez \
+        ffmpeg-free simplescreenrecorder libnotify xdg-utils xrandr
 else
     echo "Unsupported package manager. Please install dependencies manually from DEPENDENCIES.md."
     exit 1
@@ -63,9 +67,15 @@ EOF
 
 sudo systemd-tmpfiles --create /etc/tmpfiles.d/battery-threshold.conf 2>/dev/null || true
 
-# Make all scripts executable
-find "$HOME/.config/i3" "$HOME/.config/i3blocks" "$HOME/.config/jgmenu" "$HOME/.config/rofi" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
+# Make all shell and Python scripts executable
+find "$HOME/.config/i3" "$HOME/.config/i3blocks" "$HOME/.config/jgmenu" "$HOME/.config/rofi" \
+    -type f \( -name "*.sh" -o -name "*.py" \) -exec chmod +x {} + 2>/dev/null || true
 ln -sf "$HOME/.config/i3/wallpaper.jpg" "$HOME/.config/i3/current_wallpaper"
+
+# Set Nemo as default directory handler & enable first-boot welcome
+xdg-mime default nemo.desktop inode/directory 2>/dev/null || true
+mkdir -p "$HOME/.config/obsidian-i3-de"
+[ ! -f "$HOME/.config/obsidian-i3-de/welcome.json" ] && printf '{\n  "show_on_startup": true\n}\n' > "$HOME/.config/obsidian-i3-de/welcome.json"
 
 # Bluetooth
 echo "==> Configuring Bluetooth daemon (radio off at boot)..."
@@ -80,7 +90,7 @@ if [ -f /etc/bluetooth/main.conf ]; then
         printf "\n[Policy]\nAutoEnable=false\n" | sudo tee -a /etc/bluetooth/main.conf >/dev/null
     fi
 else
-    printf "[General]\nExperimental = true\n\n[Policy]\nAutoEnable=false\n" | sudo tee /etc/bluetooth/main.conf >/dev/null
+    printf "[General]\nExperimental = true\n\n[Policy]\nAutoEnable=false\n" | sudo tee -a /etc/bluetooth/main.conf >/dev/null
 fi
 
 sudo rfkill unblock bluetooth 2>/dev/null || true
@@ -90,5 +100,5 @@ sudo systemctl enable --now bluetooth.service 2>/dev/null || true
 sudo rm -f /usr/share/xsessions/obsidian-i3-de.desktop
 
 echo "==> Done! Log out, select 'i3' on your display manager, and log in."
-echo "==> Press Super + ? at any time to open the interactive Keybindings Cheatsheet."
+echo "==> Press Super + ? (or click [?] in the bar) at any time to open the Keybindings Cheatsheet."
 
