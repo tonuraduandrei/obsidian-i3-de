@@ -13,7 +13,8 @@ if [ "$BLOCK_BUTTON" != "1" ] && [ "$1" != "--open" ]; then
     exit 0
 fi
 
-jgmenu --simple <<'JGEOF'
+{
+cat <<'JGEOF'
 [H] Welcome and Help,setsid -f ~/.config/i3/welcome.py --force
 ^sep()
 [A] Appearance and Themes,lxappearance
@@ -21,11 +22,12 @@ jgmenu --simple <<'JGEOF'
 [N] Network and VPN,nm-connection-editor
 [L] Lockscreen Themes,gtk-launch mint-lock-explorer
 ^sep()
-[M] Maintenance,^pipe(~/.config/jgmenu/scripts/system-maintenance.sh)
+[M] Maintenance,^checkout(maintenance)
 [B] Change Menu,^pipe(~/.config/jgmenu/scripts/barblocks.sh)
 [W] Wallpapers,setsid -f ~/.config/rofi/scripts/wallpaper.sh
 [R] Reload i3 Config,i3-msg reload
 JGEOF
+~/.config/jgmenu/scripts/system-maintenance.sh
+} | jgmenu --simple
 
 echo "[⚙]"
-

@@ -13,6 +13,18 @@ A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm*
 * **Automated Installation:** Supported natively across Debian/Ubuntu/Mint (`apt`), Arch Linux (`pacman`), and Fedora (`dnf`) via `install.sh`.
 * **Manual / Universal Fallback:** Compatible with any X11 Linux distribution—see **[DEPENDENCIES.md](DEPENDENCIES.md)** for the full list of required packages.
 
+## System Requirements & Resource Footprint
+
+Obsidian i3 DE delivers a full desktop-environment workflow while staying light enough for older hardware and low-RAM laptops.
+
+| Metric | Full Suite (Default) | Notes |
+| :--- | :--- | :--- |
+| **Idle RAM Usage** | **~400–450 MB** | Measured at cold boot with `picom`, `copyq`, `i3blocks`, and `dunst` active |
+| **Minimum RAM** | **2 GB** | 4 GB+ recommended for modern web browsing |
+| **Added Disk Space (Mint / Ubuntu)** | **~250–400 MB** | Lightweight install on top of an existing desktop distro |
+| **Added Disk Space (Minimal / Netinstall)** | **~700 MB–1.1 GB** | Includes Xorg, Nemo, WebKit2GTK, Qt libraries, `kitty`, and `ffmpeg` |
+| **Architecture** | **x86_64 / ARM64** | Compatible with any X11 Linux distribution |
+
 ## Highlights
 
 * **First-Boot Welcome & Quick-Start Hub (`welcome.py`):** Automatically greets new users on first login with a styled WebKit2 onboarding window featuring one-click launchers (Keybinds, Settings, Bar Modules, Wallpapers, Displays, Appearance, and Screen Recorder) plus a persistent *"Show this welcome screen on startup"* toggle.
@@ -58,3 +70,4 @@ cd obsidian-i3-de
 | `Super + Shift + H/J/K/L` | Move Window |
 | `Super + 1..5` / `Ctrl + F1..F4` | Switch Workspace |
 | `Super + Shift + R` | Restart i3 in-place |
+

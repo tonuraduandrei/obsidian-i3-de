@@ -12,23 +12,56 @@ if command -v apt >/dev/null 2>&1; then
         network-manager-gnome playerctl brightnessctl \
         xfonts-terminus python3 python3-gi gir1.2-webkit2-4.1 bluez \
         ffmpeg simplescreenrecorder libnotify-bin xdg-utils x11-xserver-utils
-    sudo apt install -y intel-media-va-driver 2>/dev/null || true
 elif command -v pacman >/dev/null 2>&1; then
-    sudo pacman -Syu --needed --noconfirm i3-wm i3blocks jgmenu rofi kitty btop \
+    sudo pacman -Syu --needed --noconfirm i3-wm i3blocks rofi kitty btop \
         picom dunst feh nemo flameshot maim slop xdotool xclip copyq lxappearance \
         pavucontrol arandr network-manager-applet playerctl \
         brightnessctl terminus-font python python-gobject webkit2gtk-4.1 \
         bluez bluez-utils ffmpeg simplescreenrecorder libnotify xdg-utils xorg-xrandr
-    sudo pacman -S --needed --noconfirm intel-media-driver 2>/dev/null || true
+    if ! command -v jgmenu >/dev/null 2>&1; then
+        if command -v yay >/dev/null 2>&1; then
+            yay -S --needed --noconfirm jgmenu
+        elif command -v paru >/dev/null 2>&1; then
+            paru -S --needed --noconfirm jgmenu
+        else
+            echo "WARNING: 'jgmenu' is in the Arch AUR. Install yay/paru and run: yay -S jgmenu"
+        fi
+    fi
 elif command -v dnf >/dev/null 2>&1; then
     sudo dnf install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-applet playerctl brightnessctl \
         terminus-fonts python3 python3-gobject webkit2gtk4.1 bluez \
-        ffmpeg-free simplescreenrecorder libnotify xdg-utils xrandr
+        ffmpeg-free libnotify xdg-utils xrandr
+    sudo dnf install -y simplescreenrecorder 2>/dev/null || echo "NOTE: simplescreenrecorder requires RPM Fusion Free on Fedora."
 else
     echo "Unsupported package manager. Please install dependencies manually from DEPENDENCIES.md."
     exit 1
+fi
+
+echo "==> Detecting GPU/CPU for hardware video acceleration..."
+GPU_INFO=$(lspci 2>/dev/null | grep -iE 'vga|3d|display' || cat /proc/cpuinfo 2>/dev/null)
+
+if echo "$GPU_INFO" | grep -qi "intel"; then
+    echo "    Detected Intel graphics."
+    if command -v apt >/dev/null 2>&1; then
+        dpkg -s intel-media-va-driver >/dev/null 2>&1 || sudo apt install -y intel-media-va-driver 2>/dev/null || true
+    elif command -v pacman >/dev/null 2>&1; then
+        pacman -Qi intel-media-driver >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm intel-media-driver 2>/dev/null || true
+    elif command -v dnf >/dev/null 2>&1; then
+        rpm -q intel-media-driver >/dev/null 2>&1 || sudo dnf install -y intel-media-driver 2>/dev/null || true
+    fi
+elif echo "$GPU_INFO" | grep -qiE "amd|radeon"; then
+    echo "    Detected AMD graphics."
+    if command -v apt >/dev/null 2>&1; then
+        dpkg -s mesa-va-drivers >/dev/null 2>&1 || sudo apt install -y mesa-va-drivers 2>/dev/null || true
+    elif command -v pacman >/dev/null 2>&1; then
+        pacman -Qi libva-mesa-driver >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm libva-mesa-driver 2>/dev/null || true
+    elif command -v dnf >/dev/null 2>&1; then
+        rpm -q mesa-va-drivers >/dev/null 2>&1 || sudo dnf install -y mesa-va-drivers 2>/dev/null || true
+    fi
+elif echo "$GPU_INFO" | grep -qi "nvidia"; then
+    echo "    Detected NVIDIA graphics (using existing proprietary/nouveau driver; ffmpeg will use nvenc/libx264)."
 fi
 
 echo "==> Backing up existing configs to $BACKUP_DIR..."
@@ -81,12 +114,17 @@ mkdir -p "$HOME/.config/obsidian-i3-de"
 echo "==> Configuring Bluetooth daemon (radio off at boot)..."
 sudo mkdir -p /etc/bluetooth
 if [ -f /etc/bluetooth/main.conf ]; then
-    sudo sed -i 's/^#\s*Experimental\s*=.*/Experimental = true/' /etc/bluetooth/main.conf
+    if grep -q "^#\s*Experimental\s*=" /etc/bluetooth/main.conf; then
+        sudo sed -i 's/^#\s*Experimental\s*=.*/Experimental = true/' /etc/bluetooth/main.conf
+    elif ! grep -q "^Experimental\s*=" /etc/bluetooth/main.conf; then
+        sudo sed -i '/^\[General\]/a Experimental = true' /etc/bluetooth/main.conf
+    fi
+
     if grep -q "^#\s*AutoEnable\s*=" /etc/bluetooth/main.conf; then
         sudo sed -i 's/^#\s*AutoEnable\s*=.*/AutoEnable=false/' /etc/bluetooth/main.conf
     elif grep -q "^\[Policy\]" /etc/bluetooth/main.conf; then
         sudo sed -i '/^\[Policy\]/a AutoEnable=false' /etc/bluetooth/main.conf
-    else
+    elif ! grep -q "^AutoEnable\s*=" /etc/bluetooth/main.conf; then
         printf "\n[Policy]\nAutoEnable=false\n" | sudo tee -a /etc/bluetooth/main.conf >/dev/null
     fi
 else

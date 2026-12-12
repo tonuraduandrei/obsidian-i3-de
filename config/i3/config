@@ -55,6 +55,9 @@ bindsym $mod+Mod1+l exec --no-startup-id gtk-launch mint-lock-explorer
 ## Power Menu
 bindsym $mod+Shift+e exec --no-startup-id ~/.config/jgmenu/scripts/powermenu.sh
 
+## Network Menu
+bindsym $mod+Shift+n exec --no-startup-id ~/.config/jgmenu/scripts/networkmenu.sh
+
 # ==========================================
 # 2. POWER & HARDWARE KEYS
 # ==========================================

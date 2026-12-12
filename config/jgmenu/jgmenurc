@@ -1,7 +1,6 @@
 stay_alive           = 0
 tint2_look           = 0
 position_mode        = pointer
-at_pointer           = 1
 edge_snap_x          = 10
 terminal_exec        = kitty
 terminal_args        = -e
