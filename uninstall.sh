@@ -2,7 +2,23 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
+REMOVE_SDDM_PIXIE=false
+for arg in "$@"; do
+    case "$arg" in
+        --with-sddm-pixie)
+            REMOVE_SDDM_PIXIE=true
+            ;;
+        -h|--help)
+            echo "Usage: ./uninstall.sh [--with-sddm-pixie]"
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $arg"
+            echo "Usage: ./uninstall.sh [--with-sddm-pixie]"
+            exit 1
+            ;;
+    esac
+done
 PURPLE='\033[1;35m'
 CYAN='\033[0;36m'
 YELLOW='\033[1;33m'
@@ -59,7 +75,28 @@ if [ -f /etc/bluetooth/main.conf ]; then
     sudo sed -i 's/^AutoEnable=false/#AutoEnable=true/' /etc/bluetooth/main.conf 2>/dev/null || true
     echo "  Reverted Experimental & AutoEnable flags in /etc/bluetooth/main.conf"
 fi
+if [ "$REMOVE_SDDM_PIXIE" = true ] || [ -f /etc/sddm.conf.d/10-pixie.conf ] || [ -d /usr/share/sddm/themes/pixie ]; then
+    if [ -f /etc/sddm.conf.d/10-pixie.conf ]; then
+        sudo rm -f /etc/sddm.conf.d/10-pixie.conf
+        echo "  Removed /etc/sddm.conf.d/10-pixie.conf"
+    fi
+    if [ -d /usr/share/sddm/themes/pixie ]; then
+        sudo rm -rf /usr/share/sddm/themes/pixie
+        echo "  Removed /usr/share/sddm/themes/pixie"
+    fi
 
+    # If --with-sddm-pixie was explicitly passed and another DM (like LightDM) is installed, offer to switch back
+    if [ "$REMOVE_SDDM_PIXIE" = true ]; then
+        for dm in lightdm gdm gdm3; do
+            if systemctl list-unit-files "${dm}.service" >/dev/null 2>&1; then
+                sudo systemctl disable sddm.service 2>/dev/null || true
+                sudo systemctl enable "${dm}.service" 2>/dev/null || true
+                echo "  Switched display manager back to $dm"
+                break
+            fi
+        done
+    fi
+fi
 # 4. Restore the most recent ~/.config-backup-YYYYMMDD_HHMMSS
 echo -e "\n${CYAN}[4/4] Checking for ~/.config backups...${NC}"
 LATEST_BACKUP=$(ls -dt "$HOME"/.config-backup-* 2>/dev/null | head -n 1 || true)
