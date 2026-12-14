@@ -30,11 +30,16 @@ elif command -v pacman >/dev/null 2>&1; then
         fi
     fi
 elif command -v dnf >/dev/null 2>&1; then
+    FEDORA_VER=$(rpm -E %fedora)
+    sudo dnf install -y \
+        "https://rpmfusion.org{FEDORA_VER}.noarch.rpm" 2>/dev/null || true
+
     sudo dnf install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
-        network-manager-applet playerctl brightnessctl \
-        terminus-fonts python3 python3-gobject gtk3 webkit2gtk4.1 \
-        python3-xlib bluez ffmpeg-free libnotify xdg-utils xrandr
+        network-manager-applet nm-connection-editor playerctl brightnessctl \
+        terminus-fonts terminus-fonts-legacy-x11 python3 python3-pip python3-gobject \
+        gtk3 webkit2gtk4.1 python3-xlib bluez ffmpeg-free libnotify xdg-utils xrandr
+
     sudo dnf install -y python3-pam 2>/dev/null || python3 -m pip install --user --break-system-packages python-pam 2>/dev/null || true
     sudo dnf install -y simplescreenrecorder 2>/dev/null || echo "NOTE: simplescreenrecorder requires RPM Fusion Free on Fedora."
 else
