@@ -3,7 +3,23 @@ set -e
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d_%H%M%S)"
-
+WITH_SDDM_PIXIE=false
+for arg in "$@"; do
+    case "$arg" in
+        --with-sddm-pixie)
+            WITH_SDDM_PIXIE=true
+            ;;
+        -h|--help)
+            echo "Usage: ./install.sh [--with-sddm-pixie]"
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $arg"
+            echo "Usage: ./install.sh [--with-sddm-pixie]"
+            exit 1
+            ;;
+    esac
+done
 echo "==> Detecting package manager and installing dependencies..."
 if command -v apt >/dev/null 2>&1; then
     sudo apt update
@@ -147,5 +163,49 @@ fi
 sudo systemctl enable bluetooth.service 2>/dev/null || true
 
 echo "==> Done! Backup saved at: $BACKUP_DIR"
+if [ "$WITH_SDDM_PIXIE" = true ]; then
+    echo "==> Installing SDDM and Pixie theme..."
+    if command -v apt >/dev/null 2>&1; then
+        sudo apt install -y sddm qml6-module-qtquick-controls qml6-module-qtquick-layouts \
+            qml6-module-qtquick-effects qml6-module-qt5compat-graphicaleffects \
+            libqt6svg6 git
+    elif command -v pacman >/dev/null 2>&1; then
+        sudo pacman -S --needed --noconfirm sddm qt6-svg qt6-declarative qt6-5compat git
+    elif command -v dnf >/dev/null 2>&1; then
+        sudo dnf install -y sddm qt6-qtsvg qt6-qtdeclarative qt6-qt5compat git
+    fi
+
+    # Switch active display manager to SDDM
+    for dm in lightdm gdm gdm3 lxdm; do
+        if systemctl is-enabled "$dm" >/dev/null 2>&1; then
+            sudo systemctl disable "$dm" 2>/dev/null || true
+        fi
+    done
+    sudo systemctl enable sddm.service 2>/dev/null || true
+    sudo systemctl set-default graphical.target 2>/dev/null || true
+
+    # Clone and install Pixie SDDM theme
+    PIXIE_TMP=$(mktemp -d)
+    if git clone --depth 1 https://github.com "$PIXIE_TMP/pixie-sddm"; then
+        sudo mkdir -p /usr/share/sddm/themes
+        sudo rm -rf /usr/share/sddm/themes/pixie
+        sudo cp -r "$PIXIE_TMP/pixie-sddm" /usr/share/sddm/themes/pixie
+        sudo rm -rf /usr/share/sddm/themes/pixie/.git
+
+        # Sync Obsidian wallpaper so Material You extracts matching purple tones
+        if [ -f "$HOME/.config/i3/wallpaper.jpg" ] && [ -f /usr/share/sddm/themes/pixie/theme.conf ]; then
+            sudo cp "$HOME/.config/i3/wallpaper.jpg" /usr/share/sddm/themes/pixie/assets/obsidian-wallpaper.jpg 2>/dev/null || true
+            sudo sed -i 's|^Background=.*|Background="assets/obsidian-wallpaper.jpg"|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+        fi
+
+        # Set Pixie as the active SDDM theme
+        sudo mkdir -p /etc/sddm.conf.d
+        printf "[Theme]\nCurrent=pixie\n" | sudo tee /etc/sddm.conf.d/10-pixie.conf >/dev/null
+        echo "    Pixie SDDM theme installed and enabled."
+    else
+        echo "WARNING: Failed to clone pixie-sddm. Check your network connection."
+    fi
+    rm -rf "$PIXIE_TMP"
+fi
 echo "    Log out and select 'i3' from your display manager (or run 'startx')."
 
