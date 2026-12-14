@@ -1,6 +1,6 @@
 # Obsidian i3 DE
 
-A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm** setup built around an **AMOLED black (`#080510`)** and **neon purple (`#9D4EDD` / `#C77DFF`)** aesthetic—designed to be **mouse-friendly for newcomers** and **keyboard-driven for power users**. Complete with interactive `i3blocks` popups, a `jgmenu` Control Center, a First-Boot Welcome & Quick-Start app, an auto-generated `Super + ?` keybindings cheatsheet, and a custom WebView lockscreen (`mint-lock`).
+A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm** setup built around an **AMOLED black (`#080510`)** and **neon purple (`#9D4EDD` / `#C77DFF`)** aesthetic—designed to be **mouse-friendly for newcomers** and **keyboard-driven for power users**. Complete with interactive `i3blocks` popups, a `jgmenu` Control Center, a First-Boot Welcome & Quick-Start app, an auto-generated `Super + ?` keybindings cheatsheet, and a custom WebView lockscreen [`mint-lock`](https://github.com/PhillipMwaniki/mint-lock.git).
 
 ## Screenshots
 
@@ -38,7 +38,7 @@ Obsidian i3 DE delivers a full desktop-environment workflow while staying light 
 * **Smart Reboot Indicator (`[PWR (!)]`):** Automatically detects pending kernel or core library updates across Debian/Ubuntu/Mint (`/var/run/reboot-required`), Fedora (`dnf needs-restarting`), and Arch (`/usr/lib/modules`), highlighting `[PWR]` as `[PWR (!)]` and adding a `[!] REBOOT REQUIRED` banner inside the `jgmenu` Power Menu.
 * **Lightweight `bluez` Bluetooth Menu:** Pure `bluetoothctl`-powered `jgmenu` controls for toggling radio power, scanning, pairing, and viewing connected device battery levels (`Experimental = true`), configured with `AutoEnable=false` to conserve battery at boot.
 * **Live Keybindings Cheatsheet (`Super + ?` or `[?]` in Bar):** Automatically parses `~/.config/i3/config` into a searchable floating overlay—press **Enter** on any entry to run the command immediately.
-* **Custom WebView Lockscreen (`mint-lock`):** Includes multiple built-in lockscreen themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) plus a visual theme explorer (`Super + Alt + L`).
+* **Custom WebView Lockscreen ([`mint-lock`](https://github.com/PhillipMwaniki/mint-lock.git)):** Powered by [Phillip Mwaniki's `mint-lock`](https://github.com/PhillipMwaniki/mint-lock.git), featuring multiple built-in themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) and a visual theme explorer (`Super + Alt + L`).
 * **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi`, `dunst`, `btop`, and `copyq` (Pure Purple & Neon Magenta) configs.
 
 ## Installation

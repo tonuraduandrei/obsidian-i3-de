@@ -1,7 +1,7 @@
 {
   "design": "phosphor",
   "clock24": true,
-  "showSeconds": false,
+  "showSeconds": true,
   "accent": "#c653ff",
   "blur": 18,
   "dim": 0.35,
