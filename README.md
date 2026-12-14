@@ -101,6 +101,5 @@ cd obsidian-i3-de
 | `Super + Shift + R` | Restart i3 in-place |
 
 ## Credits & Acknowledgements
-
-* **pixie-sddm** by xCaptaiN09 — Material Design 3 Qt6 SDDM theme optionally deployed via `--with-sddm-pixie`.
 * **[mint-lock](https://github.com/PhillipMwaniki/mint-lock)** by [Phillip Mwaniki](https://github.com/PhillipMwaniki) — Original X11 WebView lockscreen and theme explorer, adapted here for distro-agnostic `i3-wm` setups (MIT License).
+* **[pixie-sddm](https://github.com/xCaptaiN09/pixie-sddm)** by [xCaptaiN09](https://github.com/xCaptaiN09) — Material Design 3 Qt6 SDDM theme optionally deployed via `--with-sddm-pixie`.
