@@ -75,7 +75,7 @@ cd obsidian-i3-de
 | Shortcut | Action |
 | :--- | :--- |
 | `Super + ?` | Open searchable Keybindings Cheatsheet (also clickable `[?]` in bar) |
-| `Super + D` | App Launcher (`rofi`) |
+| `Super + R` | App Launcher (`rofi`) |
 | `Super + Enter` / `Ctrl + Alt + T` | Open Terminal (`kitty`) |
 | `Super + E` | File Manager (`nemo`) |
 | `Super + V` | Clipboard Manager (`copyq`) |
@@ -83,6 +83,7 @@ cd obsidian-i3-de
 | `Super + Ctrl + L` | Lock Screen (`mint-lock`) |
 | `Super + Alt + L` | Lockscreen Theme Explorer |
 | `Super + Shift + E` | Power Menu (`jgmenu`) |
+| `Super + Shift + N` | Network Menu (`jgmenu`) |
 | `Print` / `Shift + Print` | Interactive / Fullscreen Screenshot (`flameshot` / `maim`) |
 | `Ctrl + Alt + Shift + R` | Toggle Screen Recording (`ffmpeg` VA-API / `x264`) |
 | `Super + H/J/K/L` or Arrows | Focus Window |
