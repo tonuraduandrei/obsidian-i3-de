@@ -38,7 +38,7 @@ Obsidian i3 DE delivers a full desktop-environment workflow while staying light 
 * **Smart Reboot Indicator (`[PWR (!)]`):** Automatically detects pending kernel or core library updates across Debian/Ubuntu/Mint (`/var/run/reboot-required`), Fedora (`dnf needs-restarting`), and Arch (`/usr/lib/modules`), highlighting `[PWR]` as `[PWR (!)]` and adding a `[!] REBOOT REQUIRED` banner inside the `jgmenu` Power Menu.
 * **Lightweight `bluez` Bluetooth Menu:** Pure `bluetoothctl`-powered `jgmenu` controls for toggling radio power, scanning, pairing, and viewing connected device battery levels (`Experimental = true`), configured with `AutoEnable=false` to conserve battery at boot.
 * **Live Keybindings Cheatsheet (`Super + ?` or `[?]` in Bar):** Automatically parses `~/.config/i3/config` into a searchable floating overlay—press **Enter** on any entry to run the command immediately.
-* **Custom WebView Lockscreen ([`mint-lock`](https://github.com/PhillipMwaniki/mint-lock.git)):** Powered by [Phillip Mwaniki's `mint-lock`](https://github.com/PhillipMwaniki/mint-lock.git), featuring multiple built-in themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) and a visual theme explorer (`Super + Alt + L`).
+* **Custom WebView Lockscreen :** featuring multiple built-in themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) and a visual theme explorer (`Super + Alt + L`).
 * **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi`, `dunst`, `btop`, and `copyq` (Pure Purple & Neon Magenta) configs.
 
 ## Installation
@@ -71,3 +71,6 @@ cd obsidian-i3-de
 | `Super + 1..5` / `Ctrl + F1..F4` | Switch Workspace |
 | `Super + Shift + R` | Restart i3 in-place |
 
+## Credits & Acknowledgements
+
+* **[mint-lock](https://github.com/PhillipMwaniki/mint-lock)** by [Phillip Mwaniki](https://github.com/PhillipMwaniki) — Original X11 WebView lockscreen and theme explorer, adapted here for distro-agnostic `i3-wm` setups (MIT License).

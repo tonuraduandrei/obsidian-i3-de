@@ -44,5 +44,9 @@ If your Linux distribution's package manager is not supported automatically by `
 ## Python & WebKit (For Welcome Hub, Cheatsheet & `mint-lock`)
 * **`python3`** — Python 3 runtime
 * **`python3-gi` (`python-gobject`)** — GObject Introspection bindings for GTK
+* **`gir1.2-gtk-3.0`** (`gtk3` on Arch / Fedora) — GTK 3 toolkit bindings
 * **`gir1.2-webkit2-4.1`** (`webkit2gtk-4.1` on Arch / `webkit2gtk4.1` on Fedora) — WebKitGTK engine used by the First-Boot Welcome Hub, interactive cheatsheet, and `mint-lock`
+* **`python3-xlib`** (`python-xlib` on Arch / `python3-xlib` on Fedora) — X11 protocol bindings used by `mint-lock`'s lock screen supervisor
+* **`python3-pam`** (`python-pam` on Arch / `python3-pam` on Fedora) — PAM authentication bindings used by `mint-lock` to verify passwords and fingerprints
+
 

@@ -7,17 +7,19 @@ BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d_%H%M%S)"
 echo "==> Detecting package manager and installing dependencies..."
 if command -v apt >/dev/null 2>&1; then
     sudo apt update
-    sudo apt install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
+    s    sudo apt install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-gnome playerctl brightnessctl \
-        xfonts-terminus python3 python3-gi gir1.2-webkit2-4.1 bluez \
+        xfonts-terminus python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
+        python3-pam python3-xlib bluez \
         ffmpeg simplescreenrecorder libnotify-bin xdg-utils x11-xserver-utils
 elif command -v pacman >/dev/null 2>&1; then
-    sudo pacman -Syu --needed --noconfirm i3-wm i3blocks rofi kitty btop \
+        sudo pacman -Syu --needed --noconfirm i3-wm i3blocks rofi kitty btop \
         picom dunst feh nemo flameshot maim slop xdotool xclip copyq lxappearance \
         pavucontrol arandr network-manager-applet playerctl \
-        brightnessctl terminus-font python python-gobject webkit2gtk-4.1 \
-        bluez bluez-utils ffmpeg simplescreenrecorder libnotify xdg-utils xorg-xrandr
+        brightnessctl terminus-font python python-gobject gtk3 webkit2gtk-4.1 \
+        python-pam python-xlib bluez bluez-utils ffmpeg simplescreenrecorder \
+        libnotify xdg-utils xorg-xrandr
     if ! command -v jgmenu >/dev/null 2>&1; then
         if command -v yay >/dev/null 2>&1; then
             yay -S --needed --noconfirm jgmenu
@@ -28,11 +30,14 @@ elif command -v pacman >/dev/null 2>&1; then
         fi
     fi
 elif command -v dnf >/dev/null 2>&1; then
-    sudo dnf install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
+        sudo dnf install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-applet playerctl brightnessctl \
-        terminus-fonts python3 python3-gobject webkit2gtk4.1 bluez \
-        ffmpeg-free libnotify xdg-utils xrandr
+        terminus-fonts python3 python3-gobject gtk3 webkit2gtk4.1 \
+        python3-xlib bluez ffmpeg-free libnotify xdg-utils xrandr
+    sudo dnf install -y python3-pam 2>/dev/null || python3 -m pip install --user --break-system-packages python-pam 2>/dev/null || true
+    sudo dnf install -y simplescreenrecorder 2>/dev/null || echo "NOTE: simplescreenrecorder requires RPM Fusion Free on Fedora."
+
     sudo dnf install -y simplescreenrecorder 2>/dev/null || echo "NOTE: simplescreenrecorder requires RPM Fusion Free on Fedora."
 else
     echo "Unsupported package manager. Please install dependencies manually from DEPENDENCIES.md."
@@ -75,6 +80,19 @@ for dir in "$REPO_DIR"/config/*; do
     cp -r "$dir" "$HOME/.config/"
 done
 
+if [ -d "$HOME/.config/mint-lock" ]; then
+    cp -r "$HOME/.config/mint-lock" "$BACKUP_DIR/"
+fi
+echo "==> Installing mint-lock..."
+if [ -d "$REPO_DIR/mint-lock/app" ]; then
+    mkdir -p "$HOME/.local/bin" "$HOME/.local/share/mint-lock/designs" "$HOME/.config/mint-lock" "$HOME/.local/share/applications"
+    cp -r "$REPO_DIR/mint-lock/app" "$HOME/.local/share/mint-lock/"
+    ln -sfn "$HOME/.local/share/mint-lock/app/web/lib" "$HOME/.local/share/mint-lock/lib"
+    [ -f "$REPO_DIR/mint-lock/config.json" ] && [ ! -f "$HOME/.config/mint-lock/config.json" ] && cp "$REPO_DIR/mint-lock/config.json" "$HOME/.config/mint-lock/"
+    [ -f "$REPO_DIR/mint-lock/mint-lock-explorer.desktop" ] && cp "$REPO_DIR/mint-lock/mint-lock-explorer.desktop" "$HOME/.local/share/applications/"
+    ln -sf "$HOME/.local/share/mint-lock/app/bin/mint-lock" "$HOME/.local/bin/mint-lock"
+    chmod +x "$HOME/.local/share/mint-lock/app/bin/mint-lock"
+fi
 echo "==> Installing Adwaita-AMOLED theme and Dracula icons..."
 [ -d "$REPO_DIR/themes/Adwaita-AMOLED" ] && cp -r "$REPO_DIR/themes/Adwaita-AMOLED" "$HOME/.local/share/themes/"
 [ -d "$REPO_DIR/icons/Dracula" ] && cp -r "$REPO_DIR/icons/Dracula" "$HOME/.local/share/icons/"
