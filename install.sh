@@ -7,14 +7,14 @@ BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d_%H%M%S)"
 echo "==> Detecting package manager and installing dependencies..."
 if command -v apt >/dev/null 2>&1; then
     sudo apt update
-    sudo apt install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
+    sudo apt install -y i3 i3blocks curl jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-gnome playerctl brightnessctl \
         xfonts-terminus python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
         python3-pam python3-xlib bluez \
         ffmpeg simplescreenrecorder libnotify-bin xdg-utils x11-xserver-utils
 elif command -v pacman >/dev/null 2>&1; then
-    sudo pacman -Syu --needed --noconfirm i3-wm i3blocks rofi kitty btop \
+    sudo pacman -Syu --needed --noconfirm i3-wm i3blocks curl rofi kitty btop \
         picom dunst feh nemo flameshot maim slop xdotool xclip copyq lxappearance \
         pavucontrol arandr network-manager-applet playerctl \
         brightnessctl terminus-font python python-gobject gtk3 webkit2gtk-4.1 \
@@ -34,7 +34,7 @@ elif command -v dnf >/dev/null 2>&1; then
     sudo dnf install -y \
         "https://rpmfusion.org{FEDORA_VER}.noarch.rpm" 2>/dev/null || true
 
-    sudo dnf install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
+    sudo dnf install -y i3 i3blocks curl jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-applet nm-connection-editor playerctl brightnessctl \
         terminus-fonts terminus-fonts-legacy-x11 python3 python3-pip python3-gobject \
