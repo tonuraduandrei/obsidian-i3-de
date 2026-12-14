@@ -53,12 +53,19 @@ Obsidian i3 DE delivers a full desktop-environment workflow while staying light 
 ## Installation
 
 ```bash
-git clone https://github.com/tonuraduandrei/obsidian-i3-de.git
+git clone https://github.com
 cd obsidian-i3-de
 ./install.sh
 ```
 
 *(Your existing `~/.config` folders are automatically backed up to `~/.config-backup-<timestamp>` before anything is copied.)*
+
+**Optional: Install SDDM + Pixie Login Theme**
+To also install SDDM with the Material You [Pixie SDDM](https://github.com) theme (synced with your Obsidian wallpaper palette):
+
+```bash
+./install.sh --with-sddm-pixie
+```
 
 ### Uninstallation
 
@@ -68,6 +75,9 @@ To cleanly remove Obsidian i3 DE, revert system-level rules, and restore your mo
 cd obsidian-i3-de
 ./uninstall.sh
 ```
+
+*(If you installed SDDM + Pixie and also want to switch back to your previous display manager such as LightDM or GDM, run `./uninstall.sh --with-sddm-pixie`.)*
+
 
 ## Essential Shortcuts
 
@@ -92,4 +102,5 @@ cd obsidian-i3-de
 
 ## Credits & Acknowledgements
 
+* **pixie-sddm** by xCaptaiN09 — Material Design 3 Qt6 SDDM theme optionally deployed via `--with-sddm-pixie`.
 * **[mint-lock](https://github.com/PhillipMwaniki/mint-lock)** by [Phillip Mwaniki](https://github.com/PhillipMwaniki) — Original X11 WebView lockscreen and theme explorer, adapted here for distro-agnostic `i3-wm` setups (MIT License).
