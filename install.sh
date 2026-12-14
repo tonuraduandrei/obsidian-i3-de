@@ -7,14 +7,14 @@ BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d_%H%M%S)"
 echo "==> Detecting package manager and installing dependencies..."
 if command -v apt >/dev/null 2>&1; then
     sudo apt update
-    s    sudo apt install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
+    sudo apt install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-gnome playerctl brightnessctl \
         xfonts-terminus python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
         python3-pam python3-xlib bluez \
         ffmpeg simplescreenrecorder libnotify-bin xdg-utils x11-xserver-utils
 elif command -v pacman >/dev/null 2>&1; then
-        sudo pacman -Syu --needed --noconfirm i3-wm i3blocks rofi kitty btop \
+    sudo pacman -Syu --needed --noconfirm i3-wm i3blocks rofi kitty btop \
         picom dunst feh nemo flameshot maim slop xdotool xclip copyq lxappearance \
         pavucontrol arandr network-manager-applet playerctl \
         brightnessctl terminus-font python python-gobject gtk3 webkit2gtk-4.1 \
@@ -30,14 +30,12 @@ elif command -v pacman >/dev/null 2>&1; then
         fi
     fi
 elif command -v dnf >/dev/null 2>&1; then
-        sudo dnf install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
+    sudo dnf install -y i3 i3blocks jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-applet playerctl brightnessctl \
         terminus-fonts python3 python3-gobject gtk3 webkit2gtk4.1 \
         python3-xlib bluez ffmpeg-free libnotify xdg-utils xrandr
     sudo dnf install -y python3-pam 2>/dev/null || python3 -m pip install --user --break-system-packages python-pam 2>/dev/null || true
-    sudo dnf install -y simplescreenrecorder 2>/dev/null || echo "NOTE: simplescreenrecorder requires RPM Fusion Free on Fedora."
-
     sudo dnf install -y simplescreenrecorder 2>/dev/null || echo "NOTE: simplescreenrecorder requires RPM Fusion Free on Fedora."
 else
     echo "Unsupported package manager. Please install dependencies manually from DEPENDENCIES.md."
@@ -83,6 +81,7 @@ done
 if [ -d "$HOME/.config/mint-lock" ]; then
     cp -r "$HOME/.config/mint-lock" "$BACKUP_DIR/"
 fi
+
 echo "==> Installing mint-lock..."
 if [ -d "$REPO_DIR/mint-lock/app" ]; then
     mkdir -p "$HOME/.local/bin" "$HOME/.local/share/mint-lock/designs" "$HOME/.config/mint-lock" "$HOME/.local/share/applications"
@@ -93,19 +92,10 @@ if [ -d "$REPO_DIR/mint-lock/app" ]; then
     ln -sf "$HOME/.local/share/mint-lock/app/bin/mint-lock" "$HOME/.local/bin/mint-lock"
     chmod +x "$HOME/.local/share/mint-lock/app/bin/mint-lock"
 fi
+
 echo "==> Installing Adwaita-AMOLED theme and Dracula icons..."
 [ -d "$REPO_DIR/themes/Adwaita-AMOLED" ] && cp -r "$REPO_DIR/themes/Adwaita-AMOLED" "$HOME/.local/share/themes/"
 [ -d "$REPO_DIR/icons/Dracula" ] && cp -r "$REPO_DIR/icons/Dracula" "$HOME/.local/share/icons/"
-
-echo "==> Installing mint-lock..."
-if [ -d "$REPO_DIR/mint-lock/app" ]; then
-    mkdir -p "$HOME/.local/bin" "$HOME/.local/share/mint-lock" "$HOME/.config/mint-lock" "$HOME/.local/share/applications"
-    cp -r "$REPO_DIR/mint-lock/app" "$HOME/.local/share/mint-lock/"
-    [ -f "$REPO_DIR/mint-lock/config.json" ] && cp "$REPO_DIR/mint-lock/config.json" "$HOME/.config/mint-lock/"
-    [ -f "$REPO_DIR/mint-lock/mint-lock-explorer.desktop" ] && cp "$REPO_DIR/mint-lock/mint-lock-explorer.desktop" "$HOME/.local/share/applications/"
-    ln -sf "$HOME/.local/share/mint-lock/app/bin/mint-lock" "$HOME/.local/bin/mint-lock"
-    chmod +x "$HOME/.local/share/mint-lock/app/bin/mint-lock"
-fi
 
 echo "==> Configuring passwordless battery charge threshold..."
 GRP=$(getent group wheel >/dev/null && echo wheel || echo sudo)
@@ -146,15 +136,11 @@ if [ -f /etc/bluetooth/main.conf ]; then
         printf "\n[Policy]\nAutoEnable=false\n" | sudo tee -a /etc/bluetooth/main.conf >/dev/null
     fi
 else
-    printf "[General]\nExperimental = true\n\n[Policy]\nAutoEnable=false\n" | sudo tee -a /etc/bluetooth/main.conf >/dev/null
+    printf "[General]\nExperimental = true\n\n[Policy]\nAutoEnable=false\n" | sudo tee /etc/bluetooth/main.conf >/dev/null
 fi
 
-sudo rfkill unblock bluetooth 2>/dev/null || true
-sudo systemctl enable --now bluetooth.service 2>/dev/null || true
+sudo systemctl enable bluetooth.service 2>/dev/null || true
 
-# Remove custom obsidian-i3-de entry if present so only standard 'i3' appears
-sudo rm -f /usr/share/xsessions/obsidian-i3-de.desktop
-
-echo "==> Done! Log out, select 'i3' on your display manager, and log in."
-echo "==> Press Super + ? (or click [?] in the bar) at any time to open the Keybindings Cheatsheet."
+echo "==> Done! Backup saved at: $BACKUP_DIR"
+echo "    Log out and select 'i3' from your display manager (or run 'startx')."
 

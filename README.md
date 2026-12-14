@@ -2,11 +2,21 @@
 
 A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm** setup built around an **AMOLED black (`#080510`)** and **neon purple (`#9D4EDD` / `#C77DFF`)** aesthetic—designed to be **mouse-friendly for newcomers** and **keyboard-driven for power users**. Complete with interactive `i3blocks` popups, a `jgmenu` Control Center, a First-Boot Welcome & Quick-Start app, an auto-generated `Super + ?` keybindings cheatsheet, and a custom WebView lockscreen [`mint-lock`](https://github.com/PhillipMwaniki/mint-lock.git).
 
+## Video Demos
+
+### First-Boot Experience & Control Center
+<!-- Replace the URL below by dragging FirstBoot.mp4 into the GitHub README web editor, or link directly to screenshots/FirstBoot.mp4 -->
+https://github.com
+
+### Interactive Bar Modules & Keyboard Shortcuts (`screenkey` showcase)
+https://github.com
+
 ## Screenshots
 
 | Desktop Overview (`fastfetch` + `btop`) | Rofi Wallpaper Switcher |
 | :---: | :---: |
 | ![Desktop Overview](screenshots/desktop.png) | ![Rofi Wallpaper Switcher](screenshots/wallpaper-menu.png) |
+
 
 ## Supported Distros & Dependencies
 
@@ -50,6 +60,15 @@ cd obsidian-i3-de
 ```
 
 *(Your existing `~/.config` folders are automatically backed up to `~/.config-backup-<timestamp>` before anything is copied.)*
+
+### Uninstallation
+
+To cleanly remove Obsidian i3 DE, revert system-level rules, and restore your most recent `~/.config-backup-<timestamp>`:
+
+```bash
+cd obsidian-i3-de
+./uninstall.sh
+```
 
 ## Essential Shortcuts
 

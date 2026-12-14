@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+PURPLE='\033[1;35m'
+CYAN='\033[0;36m'
+YELLOW='\033[1;33m'
+GREEN='\033[0;32m'
+NC='\033[0m'
+
+echo -e "${PURPLE}====================================================${NC}"
+echo -e "${PURPLE}          Obsidian i3 DE — Uninstaller              ${NC}"
+echo -e "${PURPLE}====================================================${NC}"
+echo ""
+
+read -rp "Are you sure you want to uninstall Obsidian i3 DE? [y/N]: " confirm
+if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
+    echo -e "${YELLOW}Uninstallation cancelled.${NC}"
+    exit 0
+fi
+
+# 1. Remove every config directory copied from $REPO_DIR/config/* plus obsidian-i3-de
+echo -e "\n${CYAN}[1/4] Removing Obsidian i3 DE configuration directories...${NC}"
+if [ -d "$REPO_DIR/config" ]; then
+    for dir in "$REPO_DIR"/config/*; do
+        name=$(basename "$dir")
+        if [ -e "$HOME/.config/$name" ] || [ -L "$HOME/.config/$name" ]; then
+            rm -rf "$HOME/.config/$name"
+            echo "  Removed ~/.config/$name"
+        fi
+    done
+fi
+
+if [ -d "$HOME/.config/obsidian-i3-de" ]; then
+    rm -rf "$HOME/.config/obsidian-i3-de"
+    echo "  Removed ~/.config/obsidian-i3-de"
+fi
+
+# 2. Remove mint-lock, Adwaita-AMOLED theme, and Dracula icons
+echo -e "\n${CYAN}[2/4] Removing mint-lock, themes, and icons...${NC}"
+rm -rf "$HOME/.config/mint-lock"
+rm -rf "$HOME/.local/share/mint-lock"
+rm -f  "$HOME/.local/bin/mint-lock"
+rm -f  "$HOME/.local/share/applications/mint-lock-explorer.desktop"
+rm -rf "$HOME/.local/share/themes/Adwaita-AMOLED"
+rm -rf "$HOME/.local/share/icons/Dracula"
+echo "  Removed mint-lock, Adwaita-AMOLED, and Dracula icons."
+
+# 3. Revert system-level battery threshold & Bluetooth settings
+echo -e "\n${CYAN}[3/4] Reverting system-level rules (requires sudo)...${NC}"
+if [ -f /etc/tmpfiles.d/battery-threshold.conf ]; then
+    sudo rm -f /etc/tmpfiles.d/battery-threshold.conf
+    echo "  Removed /etc/tmpfiles.d/battery-threshold.conf"
+fi
+
+if [ -f /etc/bluetooth/main.conf ]; then
+    sudo sed -i 's/^Experimental = true/#Experimental = false/' /etc/bluetooth/main.conf 2>/dev/null || true
+    sudo sed -i 's/^AutoEnable=false/#AutoEnable=true/' /etc/bluetooth/main.conf 2>/dev/null || true
+    echo "  Reverted Experimental & AutoEnable flags in /etc/bluetooth/main.conf"
+fi
+
+# 4. Restore the most recent ~/.config-backup-YYYYMMDD_HHMMSS
+echo -e "\n${CYAN}[4/4] Checking for ~/.config backups...${NC}"
+LATEST_BACKUP=$(ls -dt "$HOME"/.config-backup-* 2>/dev/null | head -n 1 || true)
+
+if [ -n "$LATEST_BACKUP" ] && [ -d "$LATEST_BACKUP" ]; then
+    echo -e "  Found backup: ${GREEN}$LATEST_BACKUP${NC}"
+    read -rp "  Restore backed-up configs to ~/.config? [Y/n]: " restore_confirm
+    if [[ ! "$restore_confirm" =~ ^[Nn]$ ]]; then
+        cp -a "$LATEST_BACKUP"/. "$HOME/.config/"
+        echo -e "  ${GREEN}Backup restored successfully!${NC}"
+        read -rp "  Delete the backup folder ($LATEST_BACKUP)? [y/N]: " del_bak
+        if [[ "$del_bak" =~ ^[Yy]$ ]]; then
+            rm -rf "$LATEST_BACKUP"
+            echo "  Backup folder deleted."
+        fi
+    fi
+else
+    echo -e "  ${YELLOW}No ~/.config-backup-* directory found. Skipping restore.${NC}"
+fi
+
+echo -e "\n${PURPLE}====================================================${NC}"
+echo -e "${GREEN}Obsidian i3 DE has been uninstalled.${NC}"
+echo -e "Note: Installed system packages (i3, rofi, kitty, etc.) were kept."
+echo -e "Log out or restart your session to apply changes."
+echo -e "${PURPLE}====================================================${NC}"
+

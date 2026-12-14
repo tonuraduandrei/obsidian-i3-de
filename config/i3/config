@@ -177,6 +177,7 @@ for_window [class="LinecastFloat"] floating enable, border pixel 2, resize set 9
 for_window [class="floating-runner"] floating enable, move position center
 for_window [class="obsidian-float"] floating enable, resize set 900 550, move position center
 for_window [title="Obsidian i3 Welcome"] floating enable, border none, move position center
+for_window [class="Screenkey"] floating enable, border none
 
 # ==========================================
 # 5. AUTOSTART & BAR
