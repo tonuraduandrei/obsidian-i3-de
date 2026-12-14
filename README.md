@@ -6,10 +6,10 @@ A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm*
 
 ### First-Boot Experience & Control Center
 <!-- Replace the URL below by dragging FirstBoot.mp4 into the GitHub README web editor, or link directly to screenshots/FirstBoot.mp4 -->
-https://github.com
+https://github.com/tonuraduandrei/obsidian-i3-de/blob/main/screenshots/FirstBoot.mp4
 
 ### Interactive Bar Modules & Keyboard Shortcuts (`screenkey` showcase)
-https://github.com
+https://github.com/tonuraduandrei/obsidian-i3-de/blob/main/screenshots/Shortcuts.mp4
 
 ## Screenshots
 
