@@ -12,3 +12,4 @@ copyq_tab_*.dat
 copyq.conf.bak
 current_wallpaper
 sync.sh
+*.lock
