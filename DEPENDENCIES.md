@@ -34,6 +34,7 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`pulseaudio-utils` (`libpulse` on Arch)** — Provides `pactl` for volume/mute controls and smart microphone detection
 * **`pavucontrol`** — PulseAudio/PipeWire volume control GUI
 * **`arandr`** — Visual XRandR display layout editor
+* **`redshift`** — Display color temperature adjustment (Night Light toggle)
 * **`network-manager` (`networkmanager` on Arch / `NetworkManager` on Fedora)** — Provides `nmcli` for the `jgmenu` Wi-Fi & wired network menu
 * **`network-manager-gnome`** (`network-manager-applet` on Arch / `network-manager-applet` + `nm-connection-editor` on Fedora) — System tray network applet (`nm-applet`) and connection editor
 * **`playerctl`** — Media player controller and MPRIS metadata/auto-pause integration

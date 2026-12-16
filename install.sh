@@ -24,7 +24,7 @@ echo "==> Detecting package manager and installing dependencies..."
 if command -v apt >/dev/null 2>&1; then
     sudo apt update
     sudo apt install -y i3 i3blocks curl jgmenu rofi kitty btop picom dunst feh nemo \
-        flameshot maim slop xdotool xclip  lxappearance pavucontrol arandr \
+        flameshot maim slop xdotool xclip  lxappearance pavucontrol arandr redshift \
         network-manager-gnome playerctl brightnessctl \
         xfonts-terminus python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
         python3-pam python3-xlib bluez \
@@ -32,7 +32,7 @@ if command -v apt >/dev/null 2>&1; then
 elif command -v pacman >/dev/null 2>&1; then
     sudo pacman -Syu --needed --noconfirm i3-wm i3blocks curl rofi kitty btop \
         picom dunst feh nemo flameshot maim slop xdotool xclip  lxappearance \
-        pavucontrol arandr network-manager-applet playerctl \
+        pavucontrol arandr redshift network-manager-applet playerctl \
         brightnessctl terminus-font python python-gobject gtk3 webkit2gtk-4.1 \
         python-pam python-xlib bluez bluez-utils ffmpeg simplescreenrecorder \
         libnotify xdg-utils xorg-xrandr
@@ -52,7 +52,7 @@ elif command -v dnf >/dev/null 2>&1; then
         "https://${HOST}/free/fedora/rpmfusion-free-release-${FEDORA_VER}.noarch.rpm" \
         "https://${HOST}/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA_VER}.noarch.rpm" 2>/dev/null || true
     sudo dnf install -y i3 i3blocks curl jgmenu rofi kitty btop picom dunst feh nemo \
-        flameshot maim slop xdotool xclip  lxappearance pavucontrol arandr \
+        flameshot maim slop xdotool xclip  lxappearance pavucontrol arandr redshift \
         network-manager-applet nm-connection-editor playerctl brightnessctl \
         terminus-fonts terminus-fonts-legacy-x11 python3 python3-pip python3-gobject \
         gtk3 webkit2gtk4.1 python3-xlib bluez ffmpeg-free libnotify xdg-utils xrandr
@@ -243,6 +243,10 @@ if [ "$WITH_SDDM_PIXIE" = true ]; then
         echo "WARNING: Failed to clone pixie-sddm. Check your network connection."
     fi
     rm -rf "$PIXIE_TMP"
+fi
+if ! command -v redshift >/dev/null 2>&1; then
+    notify-send -u normal -i dialog-warning "Night Light" "'redshift' is not installed"
+    exit 1
 fi
 echo "    Log out and select 'i3' from your display manager (or run 'startx')."
 
