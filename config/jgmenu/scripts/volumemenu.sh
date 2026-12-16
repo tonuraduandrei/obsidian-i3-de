@@ -32,7 +32,7 @@
             [ "$STATUS" = "Playing" ] && P_BTN="[||] Pause" || P_BTN="[>] Play"
 
             echo "^sep(NOW PLAYING)"
-            echo "♪ $SHORT_TITLE,bash -c 'T=\$(playerctl -p \"$PLAYER\" metadata title 2>/dev/null); A=\$(playerctl -p \"$PLAYER\" metadata artist 2>/dev/null); AL=\$(playerctl -p \"$PLAYER\" metadata album 2>/dev/null); ART=\$(playerctl -p \"$PLAYER\" metadata mpris:artUrl 2>/dev/null); ICON=\"audio-x-generic\"; if [[ \"\$ART\" == file://* ]]; then F=\"\${ART#file://}\"; [ -f \"\$F\" ] && ICON=\"\$F\"; elif [[ \"\$ART\" == http* ]]; then curl -sL --max-time 2 \"\$ART\" -o /tmp/obsidian-cover.jpg && [ -s /tmp/obsidian-cover.jpg ] && ICON=\"/tmp/obsidian-cover.jpg\"; fi; MSG=\"\"; [ -n \"\$T\" ] && MSG=\"\$T\"; [ -n \"\$A\" ] && MSG=\"\${MSG:+\$MSG\n}Artist: \$A\"; [ -n \"\$AL\" ] && MSG=\"\${MSG:+\$MSG\n}Album: \$AL\"; [ -n \"\$MSG\" ] && notify-send -u low -i \"\$ICON\" \"Now Playing [$PLAYER]\" \"\$MSG\"'"
+            echo "♪ $SHORT_TITLE,bash -c 'T=\$(playerctl -p \"$PLAYER\" metadata title 2>/dev/null); A=\$(playerctl -p \"$PLAYER\" metadata artist 2>/dev/null); AL=\$(playerctl -p \"$PLAYER\" metadata album 2>/dev/null); MSG=\"\"; [ -n \"\$T\" ] && MSG=\"\$T\"; [ -n \"\$A\" ] && MSG=\"\${MSG:+\$MSG\n}Artist: \$A\"; [ -n \"\$AL\" ] && MSG=\"\${MSG:+\$MSG\n}Album: \$AL\"; [ -n \"\$MSG\" ] && notify-send -u low \"Now Playing [$PLAYER]\" \"\$MSG\"'"
             echo "$P_BTN,playerctl -p '$PLAYER' play-pause && pkill -RTMIN+10 i3blocks"
             echo "[N] Next Track,playerctl -p '$PLAYER' next && sleep 0.2 && pkill -RTMIN+10 i3blocks"
             echo "[P] Previous Track,playerctl -p '$PLAYER' previous && sleep 0.2 && pkill -RTMIN+10 i3blocks"
