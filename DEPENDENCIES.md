@@ -9,7 +9,7 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`curl`** — Used by `i3blocks` modules (such as Weather) to fetch live data
 
 ## Launchers, Menus & Compositor
-* **`rofi`** — Application launcher, wallpaper grid, Wi-Fi password prompt, and graphical `sudo` helper
+* **`rofi`** — Application launcher, clipboard history menu, wallpaper grid, Wi-Fi password prompt, and graphical `sudo` helper
 * **`jgmenu`** — Cursor-anchored Control Center and panel popups
 * **`picom`** — X11 compositor for transparency, fading, and blur
 * **`dunst`** — Lightweight notification daemon (`notify-send` & `dunstctl`)
@@ -26,10 +26,10 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`ffmpeg`** (`ffmpeg-free` on Fedora; pair with `intel-media-driver` or `mesa-va-drivers` for hardware VA-API) — Instant CLI screen recording with hardware VA-API / `libx264` support
 * **`simplescreenrecorder`** (available via RPM Fusion Free on Fedora) — Graphical screen recording utility
 * **`xclip`** — Command-line X11 clipboard interface
-* **`copyq`** — Clipboard manager with history and custom Pure Purple theme
+* **`greenclip`** (`rofi-greenclip` on Arch AUR, or static `x86_64` binary from [erebe/greenclip](https://github.com)) — Lightweight X11 clipboard history daemon integrated with `rofi`
 
 ## System Utilities & Controls
-* **`xdotool`** — X11 window and input automation
+* **`xdotool`** — X11 window and input automation (used for auto-pasting `greenclip` selections)
 * **`lxappearance`** — GTK theme and icon switcher
 * **`pulseaudio-utils` (`libpulse` on Arch)** — Provides `pactl` for volume/mute controls and smart microphone detection
 * **`pavucontrol`** — PulseAudio/PipeWire volume control GUI

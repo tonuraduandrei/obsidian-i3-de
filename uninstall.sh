@@ -58,6 +58,8 @@ fi
 # Clean up runtime/temp state files
 rm -f /tmp/obsidian-bat-state /tmp/obsidian-cover.jpg /tmp/obsidian-art-* \
       "${XDG_RUNTIME_DIR:-/tmp}/x11_ffmpeg_rec.pid" "${XDG_RUNTIME_DIR:-/tmp}/x11_ffmpeg_rec.pid.out" 2>/dev/null || true
+rm -f "$HOME/.config/greenclip.toml" "$HOME/.cache/greenclip.history" 2>/dev/null || true
+rm -rf /tmp/greenclip 2>/dev/null || true
 
 # 2. Remove mint-lock, Adwaita-AMOLED theme, and Dracula icons
 echo -e "\n${CYAN}[2/4] Removing mint-lock, themes, and icons...${NC}"
@@ -82,7 +84,11 @@ if [ -f /etc/bluetooth/main.conf ]; then
     sudo sed -i 's/^AutoEnable=false/#AutoEnable=true/' /etc/bluetooth/main.conf 2>/dev/null || true
     echo "  Reverted Experimental & AutoEnable flags in /etc/bluetooth/main.conf"
 fi
-
+pkill -9 -x greenclip 2>/dev/null || true
+if [ -f /usr/local/bin/greenclip ]; then
+    sudo rm -f /usr/local/bin/greenclip
+    echo "  Removed /usr/local/bin/greenclip"
+fi
 if [ "$REMOVE_SDDM_PIXIE" = true ] || [ -f /etc/sddm.conf.d/10-pixie.conf ] || [ -d /usr/share/sddm/themes/pixie ]; then
     if [ -f /etc/sddm.conf.d/10-pixie.conf ]; then
         sudo rm -f /etc/sddm.conf.d/10-pixie.conf

@@ -18,9 +18,9 @@ bindsym $mod+Return exec --no-startup-id kitty
 ## System Monitor (btop)
 bindsym Control+Shift+Escape exec --no-startup-id kitty --start-as=maximized -e btop
 
-## Clipboard Manager (CopyQ)
-bindsym $mod+v exec --no-startup-id copyq toggle
-bindsym Menu exec --no-startup-id copyq toggle
+# Open clipboard history with Super + V, close rofi, and auto-paste
+bindsym $mod+v exec --no-startup-id sh -c 'rofi -modi "clipboard:greenclip print" -show clipboard -run-command "{cmd}" && sleep 0.15 && xdotool key --clearmodifiers Shift+Insert'
+bindsym Menu exec --no-startup-id sh -c 'rofi -modi "clipboard:greenclip print" -show clipboard -run-command "{cmd}" && sleep 0.15 && xdotool key --clearmodifiers Shift+Insert'
 
 ## File Manager (Nemo)
 bindsym $mod+e exec --no-startup-id nemo
@@ -161,7 +161,6 @@ client.urgent           #FF2A6D #080510 #FFFFFF #FF2A6D   #FF2A6D
 
 # Floating Window Rules
 for_window [class="Nemo"] floating enable, resize set 950 600, move position center
-for_window [class="copyq"] floating enable, border pixel 2, resize set 800 550, move position center
 for_window [class="flameshot"] floating enable
 for_window [class="Lxappearance"] floating enable, resize set 850 580, move position center
 for_window [class="Pavucontrol"] floating enable, resize set 800 520, move position center
@@ -187,7 +186,7 @@ exec --no-startup-id pgrep -x picom >/dev/null || picom --config ~/.config/i3/pi
 exec_always --no-startup-id killall -q dunst; dunst &
 exec --no-startup-id sh -c '[ -x ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/.config/i3/wallpaper.jpg'
 exec_always --no-startup-id xset s off -dpms && xset s noblank
-exec --no-startup-id copyq
+exec --no-startup-id ~/.local/bin/greenclip daemon
 exec --no-startup-id flameshot
 exec_always --no-startup-id killall -q csd-media-keys
 exec --no-startup-id ~/.config/i3/welcome.py

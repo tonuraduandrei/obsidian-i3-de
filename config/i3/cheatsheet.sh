@@ -13,7 +13,7 @@ function get_category(c,    s) {
     sub(/^exec[[:space:]]+(--no-startup-id[[:space:]]+)?/, "", s)
     gsub(/^["\047]|["\047]$/, "", s)
 
-    if (s ~ /btop|kitty|copyq|nemo|Emote|rofi|cheatsheet|record_toggle|simplescreenrecorder|flameshot/) return "[Apps]"
+    if (s ~ /btop|kitty|greenclip|nemo|Emote|rofi|cheatsheet|record_toggle|simplescreenrecorder|flameshot/) return "[Apps]"
     if (s ~ /playerctl|vol-up|vol-down|vol-mute/) return "[Media]"
     if (s ~ /workspace/) return "[Workspace]"
     if (s ~ /^(kill|fullscreen|floating|focus|move|split|layout)/) return "[Window]"
@@ -28,7 +28,7 @@ function humanize(c,    s) {
     # Apps & Launchers
     if (s ~ /btop/) return "System Monitor (btop)"
     if (s ~ /kitty/) return "Terminal"
-    if (s ~ /copyq toggle/) return "Clipboard Manager (CopyQ)"
+    if (s ~ /greenclip/) return "Clipboard Manager (Greenclip)"
     if (s ~ /open_nemo\.sh|\bnemo\b/) return "File Manager (Nemo)"
     if (s ~ /Emote/) return "Emoji Picker"
     if (s ~ /rofi -show drun/) return "App Launcher"

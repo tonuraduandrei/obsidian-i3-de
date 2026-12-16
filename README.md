@@ -27,7 +27,7 @@ Obsidian i3 DE delivers a full desktop-environment workflow while staying light 
 
 | Metric | Full Suite (Default) | Notes |
 | :--- | :--- | :--- |
-| **Idle RAM Usage** | **~400–450 MB** | Measured at cold boot with `picom`, `copyq`, `i3blocks`, and `dunst` active |
+| **Idle RAM Usage** | **~350–400 MB** | Measured at cold boot with `picom`, `greenclip`, `i3blocks`, and `dunst` active |
 | **Minimum RAM** | **2 GB** | 4 GB+ recommended for modern web browsing |
 | **Added Disk Space (Mint / Ubuntu)** | **~250–400 MB** | Lightweight install on top of an existing desktop distro |
 | **Added Disk Space (Minimal / Netinstall)** | **~700 MB–1.1 GB** | Includes Xorg, Nemo, WebKit2GTK, Qt libraries, `kitty`, and `ffmpeg` |
@@ -48,7 +48,7 @@ Obsidian i3 DE delivers a full desktop-environment workflow while staying light 
 * **Smart MPRIS Media & Audio Control Center:** Dynamically prepends a live `[||]` / `[>]` playback indicator to the ASCII volume module when any MPRIS-compatible app (`ytm-player`, Zen/Firefox, Spotify, MPV, VLC) is active, **automatically pauses background music** when a new media source starts playing (resuming it when the new source stops), and opens a compact `jgmenu` popup on **left-click** for track info (with clean, empty-field-aware `dunst` popups), playback controls, live mute indicators, smart headset/external microphone targeting, and `pavucontrol`.
 * **Live Keybindings Cheatsheet (`Super + ?` or `[?]` in Bar):** Automatically parses `~/.config/i3/config` into a searchable floating overlay—press **Enter** on any entry to run the command immediately.
 * **Custom WebView Lockscreen (`mint-lock`):** Features multiple built-in themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) and a visual theme explorer (`Super + Alt + L`).
-* **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi`, `dunst`, `btop`, and `copyq` (Pure Purple & Neon Magenta) configs.
+* **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi` (including `greenclip` clipboard menu), `dunst`, and `btop` configs.
 
 ## Installation
 
@@ -92,7 +92,7 @@ cd obsidian-i3-de
 | `Super + R` | App Launcher (`rofi`) |
 | `Super + Enter` / `Ctrl + Alt + T` | Open Terminal (`kitty`) |
 | `Super + E` | File Manager (`nemo`) |
-| `Super + V` | Clipboard Manager (`copyq`) |
+| `Super + V` / `Menu` | Clipboard Manager (`greenclip` + `rofi`) |
 | `Ctrl + Shift + Esc` | System Monitor (`btop`) |
 | `Super + Ctrl + L` | Lock Screen (`mint-lock`) |
 | `Super + Alt + L` | Lockscreen Theme Explorer |
@@ -108,3 +108,4 @@ cd obsidian-i3-de
 ## Credits & Acknowledgements
 * **[mint-lock](https://github.com/PhillipMwaniki/mint-lock)** by [Phillip Mwaniki](https://github.com/PhillipMwaniki) — Original X11 WebView lockscreen and theme explorer, adapted here for distro-agnostic `i3-wm` setups (MIT License).
 * **[pixie-sddm](https://github.com/xCaptaiN09/pixie-sddm)** by [xCaptaiN09](https://github.com/xCaptaiN09) — Material Design 3 Qt6/Qt5 SDDM theme optionally deployed via `--with-sddm-pixie`.
+* **[greenclip](https://github.com)** by [erebe](https://github.com) — Lightweight, static-binary X11 clipboard manager integrated with `rofi`.

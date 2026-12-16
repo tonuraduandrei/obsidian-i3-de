@@ -24,14 +24,14 @@ echo "==> Detecting package manager and installing dependencies..."
 if command -v apt >/dev/null 2>&1; then
     sudo apt update
     sudo apt install -y i3 i3blocks curl jgmenu rofi kitty btop picom dunst feh nemo \
-        flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
+        flameshot maim slop xdotool xclip  lxappearance pavucontrol arandr \
         network-manager-gnome playerctl brightnessctl \
         xfonts-terminus python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
         python3-pam python3-xlib bluez \
         ffmpeg simplescreenrecorder libnotify-bin xdg-utils x11-xserver-utils
 elif command -v pacman >/dev/null 2>&1; then
     sudo pacman -Syu --needed --noconfirm i3-wm i3blocks curl rofi kitty btop \
-        picom dunst feh nemo flameshot maim slop xdotool xclip copyq lxappearance \
+        picom dunst feh nemo flameshot maim slop xdotool xclip  lxappearance \
         pavucontrol arandr network-manager-applet playerctl \
         brightnessctl terminus-font python python-gobject gtk3 webkit2gtk-4.1 \
         python-pam python-xlib bluez bluez-utils ffmpeg simplescreenrecorder \
@@ -52,7 +52,7 @@ elif command -v dnf >/dev/null 2>&1; then
         "https://${HOST}/free/fedora/rpmfusion-free-release-${FEDORA_VER}.noarch.rpm" \
         "https://${HOST}/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA_VER}.noarch.rpm" 2>/dev/null || true
     sudo dnf install -y i3 i3blocks curl jgmenu rofi kitty btop picom dunst feh nemo \
-        flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
+        flameshot maim slop xdotool xclip  lxappearance pavucontrol arandr \
         network-manager-applet nm-connection-editor playerctl brightnessctl \
         terminus-fonts terminus-fonts-legacy-x11 python3 python3-pip python3-gobject \
         gtk3 webkit2gtk4.1 python3-xlib bluez ffmpeg-free libnotify xdg-utils xrandr
@@ -62,7 +62,28 @@ else
     echo "Unsupported package manager. Please install dependencies manually from DEPENDENCIES.md."
     exit 1
 fi
-
+echo "==> Installing greenclip clipboard daemon..."
+if ! command -v greenclip >/dev/null 2>&1; then
+    ARCH="$(uname -m)"
+    if [ "$ARCH" = "x86_64" ]; then
+        TMP_GREENCLIP=$(mktemp)
+        if curl -fsSL "https://github.com/erebe/greenclip/releases/download/v4.2/greenclip" -o "$TMP_GREENCLIP" && head -c 4 "$TMP_GREENCLIP" | grep -q $'\x7fELF'; then
+            sudo install -m 755 "$TMP_GREENCLIP" /usr/local/bin/greenclip
+            echo "    Installed greenclip v4.2 to /usr/local/bin/greenclip."
+        else
+            echo "WARNING: Failed to download valid greenclip binary."
+        fi
+        rm -f "$TMP_GREENCLIP"
+    elif command -v pacman >/dev/null 2>&1; then
+        if command -v yay >/dev/null 2>&1; then
+            yay -S --needed --noconfirm rofi-greenclip || true
+        elif command -v paru >/dev/null 2>&1; then
+            paru -S --needed --noconfirm rofi-greenclip || true
+        fi
+    else
+        echo "WARNING: No prebuilt greenclip binary for $ARCH. Build from source: https://github.com"
+    fi
+fi
 echo "==> Detecting GPU/CPU for hardware video acceleration..."
 GPU_INFO=$(lspci 2>/dev/null | grep -iE 'vga|3d|display' || cat /proc/cpuinfo 2>/dev/null)
 
@@ -87,7 +108,20 @@ elif echo "$GPU_INFO" | grep -qiE "amd|radeon"; then
 elif echo "$GPU_INFO" | grep -qi "nvidia"; then
     echo "    Detected NVIDIA graphics (using existing proprietary/nouveau driver; ffmpeg will use nvenc/libx264)."
 fi
-
+if [ ! -f "$HOME/.config/greenclip.toml" ]; then
+    cat <<EOF > "$HOME/.config/greenclip.toml"
+[greenclip]
+  blacklisted_applications = []
+  enable_image_support = false
+  history_file = "$HOME/.cache/greenclip.history"
+  image_cache_directory = "/tmp/greenclip"
+  max_history_length = 200
+  max_selection_size_bytes = 0
+  static_history = []
+  trim_space_from_selection = true
+  use_primary_selection_as_input = false
+EOF
+fi
 echo "==> Backing up existing configs to $BACKUP_DIR..."
 mkdir -p "$BACKUP_DIR" "$HOME/.config" "$HOME/.local/share/themes" "$HOME/.local/share/icons"
 
