@@ -58,6 +58,8 @@ bindsym $mod+Shift+e exec --no-startup-id ~/.config/jgmenu/scripts/powermenu.sh
 ## Network Menu
 bindsym $mod+Shift+n exec --no-startup-id ~/.config/jgmenu/scripts/networkmenu.sh
 
+## NightLight Switcher
+bindsym $mod+Mod1+n exec --no-startup-id ~/.config/i3/nightlight.sh
 # ==========================================
 # 2. POWER & HARDWARE KEYS
 # ==========================================
@@ -182,10 +184,9 @@ for_window [class="Screenkey"] floating enable, border none
 # 5. AUTOSTART & BAR
 # ==========================================
 
-exec --no-startup-id pgrep -x picom >/dev/null || picom --config ~/.config/i3/picom.conf -b
+exec_always --no-startup-id sh -c 'xset s off -dpms && xset s noblank && ~/.config/i3/nightlight.sh --restore && (pgrep -x picom >/dev/null || picom --config ~/.config/i3/picom.conf -b)'
 exec_always --no-startup-id killall -q dunst; dunst &
 exec --no-startup-id sh -c '[ -x ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/.config/i3/wallpaper.jpg'
-exec_always --no-startup-id xset s off -dpms && xset s noblank
 exec --no-startup-id ~/.local/bin/greenclip daemon
 exec --no-startup-id flameshot
 exec_always --no-startup-id killall -q csd-media-keys

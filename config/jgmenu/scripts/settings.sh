@@ -15,12 +15,21 @@ if [ "$BLOCK_BUTTON" != "1" ] && [ "$1" != "--open" ]; then
 fi
 
 setsid -f bash -c '
+if [ -f /tmp/obsidian-nightlight ]; then
+    NL_LABEL="[O] Night Light: ON (3800K)"
+else
+    NL_LABEL="[O] Night Light: OFF"
+fi
+
 {
 cat << "JGEOF"
 [H] Welcome and Help,setsid -f ~/.config/i3/welcome.py --force
 ^sep()
 [A] Appearance and Themes,lxappearance
 [D] Display and Monitors,arandr
+JGEOF
+echo "${NL_LABEL},~/.config/i3/nightlight.sh"
+cat << "JGEOF"
 [N] Network and VPN,nm-connection-editor
 [L] Lockscreen Themes,gtk-launch mint-lock-explorer
 ^sep()
