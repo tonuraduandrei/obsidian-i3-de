@@ -47,15 +47,15 @@ elif command -v pacman >/dev/null 2>&1; then
     fi
 elif command -v dnf >/dev/null 2>&1; then
     FEDORA_VER=$(rpm -E %fedora)
+    HOST="mirrors.rpmfusion.org"
     sudo dnf install -y \
-        "https://rpmfusion.org{FEDORA_VER}.noarch.rpm" 2>/dev/null || true
-
+        "https://${HOST}/free/fedora/rpmfusion-free-release-${FEDORA_VER}.noarch.rpm" \
+        "https://${HOST}/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA_VER}.noarch.rpm" 2>/dev/null || true
     sudo dnf install -y i3 i3blocks curl jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip copyq lxappearance pavucontrol arandr \
         network-manager-applet nm-connection-editor playerctl brightnessctl \
         terminus-fonts terminus-fonts-legacy-x11 python3 python3-pip python3-gobject \
         gtk3 webkit2gtk4.1 python3-xlib bluez ffmpeg-free libnotify xdg-utils xrandr
-
     sudo dnf install -y python3-pam 2>/dev/null || python3 -m pip install --user --break-system-packages python-pam 2>/dev/null || true
     sudo dnf install -y simplescreenrecorder 2>/dev/null || echo "NOTE: simplescreenrecorder requires RPM Fusion Free on Fedora."
 else
@@ -159,23 +159,21 @@ if [ -f /etc/bluetooth/main.conf ]; then
 else
     printf "[General]\nExperimental = true\n\n[Policy]\nAutoEnable=false\n" | sudo tee /etc/bluetooth/main.conf >/dev/null
 fi
-
 sudo systemctl enable bluetooth.service 2>/dev/null || true
 
 echo "==> Done! Backup saved at: $BACKUP_DIR"
 if [ "$WITH_SDDM_PIXIE" = true ]; then
     echo "==> Installing SDDM and Pixie theme..."
     if command -v apt >/dev/null 2>&1; then
-        sudo apt install -y sddm qml6-module-qtquick-controls qml6-module-qtquick-layouts \
+        sudo apt install -y sddm git
+        sudo apt install -y qml6-module-qtquick-controls qml6-module-qtquick-layouts \
             qml6-module-qtquick-effects qml6-module-qt5compat-graphicaleffects \
-            libqt6svg6 git
+            libqt6svg6 2>/dev/null || true
     elif command -v pacman >/dev/null 2>&1; then
         sudo pacman -S --needed --noconfirm sddm qt6-svg qt6-declarative qt6-5compat git
     elif command -v dnf >/dev/null 2>&1; then
         sudo dnf install -y sddm qt6-qtsvg qt6-qtdeclarative qt6-qt5compat git
     fi
-
-    # Switch active display manager to SDDM
     for dm in lightdm gdm gdm3 lxdm; do
         if systemctl is-enabled "$dm" >/dev/null 2>&1; then
             sudo systemctl disable "$dm" 2>/dev/null || true
@@ -183,10 +181,15 @@ if [ "$WITH_SDDM_PIXIE" = true ]; then
     done
     sudo systemctl enable sddm.service 2>/dev/null || true
     sudo systemctl set-default graphical.target 2>/dev/null || true
-
-    # Clone and install Pixie SDDM theme
+    # Clone and install Pixie SDDM theme (auto-selects Qt6 main vs Qt5 branch)
     PIXIE_TMP=$(mktemp -d)
-    if git clone --depth 1 https://github.com "$PIXIE_TMP/pixie-sddm"; then
+    PIXIE_BRANCH="main"
+    if command -v apt >/dev/null 2>&1 && ! apt-cache show qml6-module-qtquick-controls >/dev/null 2>&1; then
+        PIXIE_BRANCH="qt5"
+        sudo apt install -y qml-module-qtgraphicaleffects qml-module-qtquick-controls2 libqt5svg5 2>/dev/null || true
+    fi
+
+    if git clone --depth 1 -b "$PIXIE_BRANCH" https://github.com/xCaptaiN09/pixie-sddm.git "$PIXIE_TMP/pixie-sddm"; then
         sudo mkdir -p /usr/share/sddm/themes
         sudo rm -rf /usr/share/sddm/themes/pixie
         sudo cp -r "$PIXIE_TMP/pixie-sddm" /usr/share/sddm/themes/pixie
@@ -201,7 +204,7 @@ if [ "$WITH_SDDM_PIXIE" = true ]; then
         # Set Pixie as the active SDDM theme
         sudo mkdir -p /etc/sddm.conf.d
         printf "[Theme]\nCurrent=pixie\n" | sudo tee /etc/sddm.conf.d/10-pixie.conf >/dev/null
-        echo "    Pixie SDDM theme installed and enabled."
+        echo "    Pixie SDDM theme ($PIXIE_BRANCH) installed and enabled."
     else
         echo "WARNING: Failed to clone pixie-sddm. Check your network connection."
     fi

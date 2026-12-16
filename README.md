@@ -16,7 +16,6 @@ A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm*
 | :---: | :---: |
 | ![Desktop Overview](screenshots/desktop.png) | ![Rofi Wallpaper Switcher](screenshots/wallpaper-menu.png) |
 
-
 ## Supported Distros & Dependencies
 
 * **Automated Installation:** Supported natively across Debian/Ubuntu/Mint (`apt`), Arch Linux (`pacman`), and Fedora (`dnf`) via `install.sh`.
@@ -39,20 +38,26 @@ Obsidian i3 DE delivers a full desktop-environment workflow while staying light 
 * **First-Boot Welcome & Quick-Start Hub (`welcome.py`):** Automatically greets new users on first login with a styled WebKit2 onboarding window featuring one-click launchers (Keybinds, Settings, Bar Modules, Wallpapers, Displays, Appearance, and Screen Recorder) plus a persistent *"Show this welcome screen on startup"* toggle.
 * **Smoked-Glass Top Panel (`i3bar` + `i3blocks`):** Interactive modules for Wi-Fi, Weather, Audio, Screen Recording, Battery, System Stats, Power, `[?]` Live Keybinds, and a `[⚙]` Settings popup (**left-click `[⚙]`** for the Control Center; **right-click `[⚙]`** to show, hide, or reorder bar modules live).
 * **Dual Screen Recording (CLI VA-API + GUI):**
-  * **Keyboard / Instant (`Ctrl + Alt + Shift + R`):** Zero-bloat `ffmpeg` capture with automatic Intel VA-API hardware acceleration (and `libx264` fallback), a live `● REC 00:00` timer in `i3blocks` (left-click to stop, right-click to open `~/Videos`), and clickable `dunst` notifications that open `~/Videos` directly in Nemo.
+  * **Keyboard / Instant (`Ctrl + Alt + Shift + R`):** Zero-bloat `ffmpeg` capture with automatic multi-monitor geometry detection, hardware VA-API probing (with `libx264` fallback), a live `● REC 00:00` timer in `i3blocks` (left-click to stop, right-click to open `~/Videos`), and clickable `dunst` notifications that open `~/Videos` directly in Nemo.
   * **Beginner GUI (`SimpleScreenRecorder`):** Included out of the box for users who prefer a visual capture and audio-routing wizard.
-* **Interactive Battery & Charge Limit Module:** Displays an ASCII charge bar, percentage, and active charge cap (`(80)`). **Left-click** opens the `jgmenu` power profile selector; **right-click** toggles `/sys/class/power_supply/BAT0/charge_control_end_threshold` between `80%` and `100%` passwordlessly (configured automatically via `systemd-tmpfiles` in `install.sh`, and silently skipped on hardware without charge threshold support).
+* **Interactive Battery & Smart Charge Alerts:** Displays an ASCII charge bar, percentage, active charge cap (`(80)`), and one-shot `dunst` notifications when battery drops to critical (`<= 15%`) or reaches your configured charge limit (`80%` / `100%`). **Left-click** opens the `jgmenu` power profile selector (with clamped `HLTH` & live wattage); **right-click** toggles `/sys/class/power_supply/BAT0/charge_control_end_threshold` between `80%` and `100%` passwordlessly via `systemd-tmpfiles`.
 * **`jgmenu` Control Center:** Cursor-anchored menus for Welcome & Help, Appearance (`lxappearance`), Displays (`arandr`), Audio (`pavucontrol`), Network (`nm-connection-editor`), Lockscreen Themes, live Bar Module management, and a dynamic **Wallpaper Switcher** (`rofi` visual grid scanning `~/Pictures`).
-* **Distro-Agnostic System Maintenance & `rofi` Sudo Helper:** Includes a `[M] Maintenance` submenu inside `[⚙]` Settings with one-click **Update All** (`apt`, `pacman`/`yay`/`paru`, `dnf`, `zypper`, `flatpak`, and `pipx` inside a floating `kitty` window) and **Deep Clean** (cache, logs, crash reports, and Trash purge)—authenticated natively via a lightweight, zero-dependency `rofi` password prompt (`~/.config/rofi/scripts/sudo.sh`) with no external Polkit agent required.
+* **Distro-Agnostic System Maintenance & `rofi` Sudo Helper:** Includes a `[M] Maintenance` submenu inside `[⚙]` Settings with one-click **Update All** (`apt`, `pacman`/`yay`/`paru`, `dnf`, `zypper`, `flatpak`, and `pipx` inside a floating `kitty` window) and **Deep Clean** (cache, logs, crash reports, and Trash purge)—authenticated natively via a lightweight `rofi` password prompt (`~/.config/rofi/scripts/sudo.sh`) with no external Polkit agent required.
 * **Smart Reboot Indicator (`[PWR (!)]`):** Automatically detects pending kernel or core library updates across Debian/Ubuntu/Mint (`/var/run/reboot-required`), Fedora (`dnf needs-restarting`), and Arch (`/usr/lib/modules`), highlighting `[PWR]` as `[PWR (!)]` and adding a `[!] REBOOT REQUIRED` banner inside the `jgmenu` Power Menu.
-* **Lightweight `bluez` Bluetooth Menu:** Pure `bluetoothctl`-powered `jgmenu` controls for toggling radio power, scanning, pairing, and viewing connected device battery levels (`Experimental = true`), configured with `AutoEnable=false` to conserve battery at boot.
-* **Smart MPRIS Media & Audio Control Center:** Dynamically prepends a live `[||]` / `[>]` playback indicator to the ASCII volume module when any MPRIS-compatible app (`ytm-player`, Zen/Firefox, Spotify, MPV, VLC) is active, **automatically pauses background music** when a new media source starts playing (resuming it when the new source stops), and opens a compact `jgmenu` popup on **left-click** for track info (with clickable `dunst` full-metadata popups), playback controls, quick mutes, and `pavucontrol`.
+* **Lightweight `bluez` & `nmcli` Network Menus:** Pure `bluetoothctl` and `nmcli`-powered `jgmenu` popups with device grouping (`Connected` / `Paired` / `Discovered`), connected Bluetooth battery levels (`Experimental = true`), `[-] Forget` submenus for unpairing/deleting saved networks, and a themed `rofi` Wi-Fi password prompt.
+* **Smart MPRIS Media & Audio Control Center:** Dynamically prepends a live `[||]` / `[>]` playback indicator to the ASCII volume module when any MPRIS-compatible app (`ytm-player`, Zen/Firefox, Spotify, MPV, VLC) is active, **automatically pauses background music** when a new media source starts playing (resuming it when the new source stops), and opens a compact `jgmenu` popup on **left-click** for track info (with clean, empty-field-aware `dunst` popups), playback controls, live mute indicators, smart headset/external microphone targeting, and `pavucontrol`.
 * **Live Keybindings Cheatsheet (`Super + ?` or `[?]` in Bar):** Automatically parses `~/.config/i3/config` into a searchable floating overlay—press **Enter** on any entry to run the command immediately.
-* **Custom WebView Lockscreen :** featuring multiple built-in themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) and a visual theme explorer (`Super + Alt + L`).
+* **Custom WebView Lockscreen (`mint-lock`):** Features multiple built-in themes (`aurora`, `constellation`, `phosphor`, `terminal`, `orbit`, and more) and a visual theme explorer (`Super + Alt + L`).
 * **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi`, `dunst`, `btop`, and `copyq` (Pure Purple & Neon Magenta) configs.
 
 ## Installation
 
+### Quick One-Line Install
+```bash
+git clone --depth 1 https://github.com /tmp/obsidian-i3-de && cd /tmp/obsidian-i3-de && ./install.sh && rm -rf /tmp/obsidian-i3-de
+```
+
+### Standard Clone & Install
 ```bash
 git clone https://github.com
 cd obsidian-i3-de
@@ -62,7 +67,7 @@ cd obsidian-i3-de
 *(Your existing `~/.config` folders are automatically backed up to `~/.config-backup-<timestamp>` before anything is copied.)*
 
 **Optional: Install SDDM + Pixie Login Theme**
-To also install SDDM with the Material You [Pixie SDDM](https://github.com) theme (synced with your Obsidian wallpaper palette):
+To also install SDDM with the Material You [Pixie SDDM](https://github.com/xCaptaiN09/pixie-sddm) theme (auto-selecting Qt6 or Qt5 and syncing your Obsidian wallpaper palette):
 
 ```bash
 ./install.sh --with-sddm-pixie
@@ -78,7 +83,6 @@ cd obsidian-i3-de
 ```
 
 *(If you installed SDDM + Pixie and also want to switch back to your previous display manager such as LightDM or GDM, run `./uninstall.sh --with-sddm-pixie`.)*
-
 
 ## Essential Shortcuts
 
@@ -103,4 +107,4 @@ cd obsidian-i3-de
 
 ## Credits & Acknowledgements
 * **[mint-lock](https://github.com/PhillipMwaniki/mint-lock)** by [Phillip Mwaniki](https://github.com/PhillipMwaniki) — Original X11 WebView lockscreen and theme explorer, adapted here for distro-agnostic `i3-wm` setups (MIT License).
-* **[pixie-sddm](https://github.com/xCaptaiN09/pixie-sddm)** by [xCaptaiN09](https://github.com/xCaptaiN09) — Material Design 3 Qt6 SDDM theme optionally deployed via `--with-sddm-pixie`.
+* **[pixie-sddm](https://github.com/xCaptaiN09/pixie-sddm)** by [xCaptaiN09](https://github.com/xCaptaiN09) — Material Design 3 Qt6/Qt5 SDDM theme optionally deployed via `--with-sddm-pixie`.

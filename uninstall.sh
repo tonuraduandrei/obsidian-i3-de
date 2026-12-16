@@ -3,6 +3,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REMOVE_SDDM_PIXIE=false
+
 for arg in "$@"; do
     case "$arg" in
         --with-sddm-pixie)
@@ -19,6 +20,7 @@ for arg in "$@"; do
             ;;
     esac
 done
+
 PURPLE='\033[1;35m'
 CYAN='\033[0;36m'
 YELLOW='\033[1;33m'
@@ -53,6 +55,10 @@ if [ -d "$HOME/.config/obsidian-i3-de" ]; then
     echo "  Removed ~/.config/obsidian-i3-de"
 fi
 
+# Clean up runtime/temp state files
+rm -f /tmp/obsidian-bat-state /tmp/obsidian-cover.jpg /tmp/obsidian-art-* \
+      "${XDG_RUNTIME_DIR:-/tmp}/x11_ffmpeg_rec.pid" "${XDG_RUNTIME_DIR:-/tmp}/x11_ffmpeg_rec.pid.out" 2>/dev/null || true
+
 # 2. Remove mint-lock, Adwaita-AMOLED theme, and Dracula icons
 echo -e "\n${CYAN}[2/4] Removing mint-lock, themes, and icons...${NC}"
 rm -rf "$HOME/.config/mint-lock"
@@ -61,9 +67,10 @@ rm -f  "$HOME/.local/bin/mint-lock"
 rm -f  "$HOME/.local/share/applications/mint-lock-explorer.desktop"
 rm -rf "$HOME/.local/share/themes/Adwaita-AMOLED"
 rm -rf "$HOME/.local/share/icons/Dracula"
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 echo "  Removed mint-lock, Adwaita-AMOLED, and Dracula icons."
 
-# 3. Revert system-level battery threshold & Bluetooth settings
+# 3. Revert system-level battery threshold, Bluetooth & SDDM settings
 echo -e "\n${CYAN}[3/4] Reverting system-level rules (requires sudo)...${NC}"
 if [ -f /etc/tmpfiles.d/battery-threshold.conf ]; then
     sudo rm -f /etc/tmpfiles.d/battery-threshold.conf
@@ -75,6 +82,7 @@ if [ -f /etc/bluetooth/main.conf ]; then
     sudo sed -i 's/^AutoEnable=false/#AutoEnable=true/' /etc/bluetooth/main.conf 2>/dev/null || true
     echo "  Reverted Experimental & AutoEnable flags in /etc/bluetooth/main.conf"
 fi
+
 if [ "$REMOVE_SDDM_PIXIE" = true ] || [ -f /etc/sddm.conf.d/10-pixie.conf ] || [ -d /usr/share/sddm/themes/pixie ]; then
     if [ -f /etc/sddm.conf.d/10-pixie.conf ]; then
         sudo rm -f /etc/sddm.conf.d/10-pixie.conf
@@ -85,9 +93,9 @@ if [ "$REMOVE_SDDM_PIXIE" = true ] || [ -f /etc/sddm.conf.d/10-pixie.conf ] || [
         echo "  Removed /usr/share/sddm/themes/pixie"
     fi
 
-    # If --with-sddm-pixie was explicitly passed and another DM (like LightDM) is installed, offer to switch back
+    # If --with-sddm-pixie was explicitly passed and another DM is installed, switch back
     if [ "$REMOVE_SDDM_PIXIE" = true ]; then
-        for dm in lightdm gdm gdm3; do
+        for dm in lightdm gdm gdm3 lxdm; do
             if systemctl list-unit-files "${dm}.service" >/dev/null 2>&1; then
                 sudo systemctl disable sddm.service 2>/dev/null || true
                 sudo systemctl enable "${dm}.service" 2>/dev/null || true
@@ -97,6 +105,7 @@ if [ "$REMOVE_SDDM_PIXIE" = true ] || [ -f /etc/sddm.conf.d/10-pixie.conf ] || [
         done
     fi
 fi
+
 # 4. Restore the most recent ~/.config-backup-YYYYMMDD_HHMMSS
 echo -e "\n${CYAN}[4/4] Checking for ~/.config backups...${NC}"
 LATEST_BACKUP=$(ls -dt "$HOME"/.config-backup-* 2>/dev/null | head -n 1 || true)
@@ -122,4 +131,3 @@ echo -e "${GREEN}Obsidian i3 DE has been uninstalled.${NC}"
 echo -e "Note: Installed system packages (i3, rofi, kitty, etc.) were kept."
 echo -e "Log out or restart your session to apply changes."
 echo -e "${PURPLE}====================================================${NC}"
-
