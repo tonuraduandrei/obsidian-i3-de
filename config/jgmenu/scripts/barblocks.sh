@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 CFG="$HOME/.config/i3blocks/config"
+SELF=$(realpath "$0" 2>/dev/null || echo "$0")
 ACTION="$1"
 TARGET="$2"
 
@@ -44,10 +45,8 @@ if idx is not None:
         new_lines = []
         for l in blines:
             if enabled:
-                if l.strip():
-                    new_lines.append("# " + l if not l.startswith("#") else l)
-                else:
-                    new_lines.append(l)
+                # Always prepend '# ' to non-empty lines so existing comments become '# # ...'
+                new_lines.append("# " + l if l.strip() else l)
             else:
                 new_lines.append(re.sub(r'^#\s?', '', l, count=1))
         blocks[idx] = (name, not enabled, new_lines)
@@ -61,9 +60,12 @@ with open(cfg_path, "w") as f:
     for _, _, blines in blocks:
         f.writelines(blines)
 PYEOF
-    killall -q i3bar; setsid -f i3bar -t --bar_id=bar-0 >/dev/null 2>&1
-    sleep 0.1
-    setsid -f "$0" >/dev/null 2>&1
+
+    # Restart i3bar cleanly without hardcoding bar_id or transparency flags
+    killall -q i3bar 2>/dev/null
+    i3-msg reload >/dev/null 2>&1
+    sleep 0.15
+    setsid -f "$SELF" >/dev/null 2>&1
     exit 0
 fi
 
@@ -75,17 +77,20 @@ while IFS=: read -r NAME STATE; do
     [ -z "$NAME" ] && continue
     if [ "$STATE" = "on" ]; then
         MENU+="[*] $NAME,^checkout(blk_$NAME)\n"
-        SUBMENUS+="\n^tag(blk_$NAME)\n"
+        SUBMENUS+="^tag(blk_$NAME)\n"
+        SUBMENUS+="^sep($NAME)\n"
         if [ "$NAME" != "settings" ]; then
-            SUBMENUS+="[X] Hide $NAME,setsid -f $0 toggle $NAME\n"
+            SUBMENUS+="[X] Hide $NAME,setsid -f '$SELF' toggle $NAME\n"
         fi
     else
         MENU+="[ ] $NAME (Hidden),^checkout(blk_$NAME)\n"
-        SUBMENUS+="\n^tag(blk_$NAME)\n"
-        SUBMENUS+="[+] Show $NAME,setsid -f $0 toggle $NAME\n"
+        SUBMENUS+="^tag(blk_$NAME)\n"
+        SUBMENUS+="^sep($NAME)\n"
+        SUBMENUS+="[+] Show $NAME,setsid -f '$SELF' toggle $NAME\n"
     fi
-    SUBMENUS+="[^] Move Left,setsid -f $0 up $NAME\n"
-    SUBMENUS+="[v] Move Right,setsid -f $0 down $NAME\n"
+    SUBMENUS+="[^] Move Left,setsid -f '$SELF' up $NAME\n"
+    SUBMENUS+="[v] Move Right,setsid -f '$SELF' down $NAME\n"
+    SUBMENUS+="[<] Back,^back()\n"
 done < <(python3 - "$CFG" <<'PYEOF'
 import sys, re
 with open(sys.argv[1]) as f:
@@ -100,7 +105,7 @@ PYEOF
 )
 
 MENU+="^sep()\n"
-MENU+="[~] Reload i3 Bar,killall -q i3bar; setsid -f i3bar -t --bar_id=bar-0\n"
+MENU+="[~] Reload i3 Bar,killall -q i3bar; i3-msg reload >/dev/null 2>&1\n"
 
 # If stdout is a pipe (called via ^pipe in settings.sh), output raw CSV; otherwise launch jgmenu
 if [ ! -t 1 ]; then
@@ -108,3 +113,4 @@ if [ ! -t 1 ]; then
 else
     printf "%b%b" "$MENU" "$SUBMENUS" | jgmenu --simple
 fi
+

@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
 
+# Always print the block label immediately so i3blocks never stalls or sees jgmenu's exit 1
+echo "[⚙]"
+
 # Right-click opens Bar Modules directly
 if [ "$BLOCK_BUTTON" = "3" ]; then
     setsid -f ~/.config/jgmenu/scripts/barblocks.sh >/dev/null 2>&1
-    echo "[⚙]"
     exit 0
 fi
 
 # Only open jgmenu on left-click (BLOCK_BUTTON == 1) or when passed --open from a keybind
 if [ "$BLOCK_BUTTON" != "1" ] && [ "$1" != "--open" ]; then
-    echo "[⚙]"
     exit 0
 fi
 
+setsid -f bash -c '
 {
-cat <<'JGEOF'
+cat << "JGEOF"
 [H] Welcome and Help,setsid -f ~/.config/i3/welcome.py --force
 ^sep()
 [A] Appearance and Themes,lxappearance
@@ -25,9 +27,9 @@ cat <<'JGEOF'
 [M] Maintenance,^checkout(maintenance)
 [B] Change Menu,^pipe(~/.config/jgmenu/scripts/barblocks.sh)
 [W] Wallpapers,setsid -f ~/.config/rofi/scripts/wallpaper.sh
-[R] Reload i3 Config,i3-msg reload
+[R] Reload i3 Config,i3-msg reload && notify-send -u low -i system-run "i3wm" "Configuration reloaded"
 JGEOF
 ~/.config/jgmenu/scripts/system-maintenance.sh
 } | jgmenu --simple
+' >/dev/null 2>&1
 
-echo "[⚙]"

@@ -34,6 +34,35 @@ PCT=$(cat "$BAT/capacity" 2>/dev/null || echo 0)
 STATUS=$(cat "$BAT/status" 2>/dev/null || echo "Unknown")
 THRESH=$(cat "$THRESH_FILE" 2>/dev/null)
 
+# --- Low & Full / Threshold Battery Alerts ---
+STATE_FILE="/tmp/obsidian-bat-state"
+LAST_STATE=$(cat "$STATE_FILE" 2>/dev/null)
+LIMIT="${THRESH:-100}"
+
+if [ "$STATUS" = "Discharging" ] && [ "$PCT" -le 15 ]; then
+    if [ "$LAST_STATE" != "LOW" ]; then
+        notify-send -u critical -a "BatteryAlert" \
+            "Low Battery (${PCT}%)" \
+            "<span foreground='#FF2A6D'><b>Plug in your charger soon.</b></span>"
+        echo "LOW" > "$STATE_FILE"
+    fi
+elif [ "$STATUS" != "Discharging" ] && [ "$PCT" -ge "$LIMIT" ]; then
+    if [ "$LAST_STATE" != "FULL" ]; then
+        if [ "$LIMIT" -lt 100 ]; then
+            MSG="Target charge limit (${LIMIT}%) reached."
+        else
+            MSG="Battery is fully charged."
+        fi
+        notify-send -u normal -a "BatteryAlert" \
+            "Battery Charged (${PCT}%)" \
+            "<span foreground='#C77DFF'><b>${MSG}</b></span>"
+        echo "FULL" > "$STATE_FILE"
+    fi
+elif [ "$PCT" -gt 20 ] && [ "$PCT" -lt $((LIMIT - 2)) ]; then
+    [ -n "$LAST_STATE" ] && rm -f "$STATE_FILE"
+fi
+# ---------------------------------------------
+
 EN=$(cat "$BAT/energy_now" "$BAT/charge_now" 2>/dev/null | head -n 1)
 EF=$(cat "$BAT/energy_full" "$BAT/charge_full" 2>/dev/null | head -n 1)
 PW=$(cat "$BAT/power_now" "$BAT/current_now" 2>/dev/null | head -n 1)
@@ -73,3 +102,4 @@ BEGIN {
     out = sprintf("BAT[%s]%d%%%s%s%s", bar, pct, chg, tag, tm)
     printf "%s\n%s\n%s\n", out, out, color
 }'
+

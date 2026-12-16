@@ -7,21 +7,20 @@ PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/x11_ffmpeg_rec.pid"
 DISPLAY_ID="${DISPLAY:-:0.0}"
 
 notify() {
-    command -v notify-send >/dev/null 2>&1 && notify-send "Screen Recorder" "$1" -i "$2" || true
+    command -v notify-send >/dev/null 2>&1 && notify-send -a "ScreenRecorder" "Screen Recorder" "$1" -i "$2" || true
 }
 
 notify_saved() {
     command -v notify-send >/dev/null 2>&1 || return 0
     nohup bash -c '
-        ACTION=$(notify-send -w -t 8000 -i "camera-video" \
+        ACTION=$(notify-send -a "ScreenRecorder" -w -t 8000 -i "camera-video" \
             --action="default=Open Videos" \
-            "Screen Recorder" "Saved recording to $1 (Click to open)" 2>/dev/null || true)
+            "Screen Recorder" "Saved: $2\n(Click to open folder)" 2>/dev/null || true)
         if [ -n "$ACTION" ]; then
             setsid -f xdg-open "$1" >/dev/null 2>&1
         fi
-    ' _ "$OUTDIR" >/dev/null 2>&1 &
+    ' _ "$OUTDIR" "$(basename "$1")" >/dev/null 2>&1 &
 }
-
 
 signal_bar() {
     # Matches signal=11 in i3blocks
@@ -29,30 +28,40 @@ signal_bar() {
     pkill -RTMIN+11 dwmblocks 2>/dev/null || true
 }
 
-get_resolution() {
+# Gets primary monitor geometry (WIDTHxHEIGHT and +X,Y offset) for clean multi-monitor support
+get_capture_geometry() {
     if command -v xrandr >/dev/null 2>&1; then
-        xrandr --current | awk '/\*/ {print $1; exit}'
-    elif command -v xdpyinfo >/dev/null 2>&1; then
-        xdpyinfo | awk '/dimensions:/ {print $2; exit}'
+        # Prefer primary monitor, fallback to first connected active monitor
+        GEOM=$(xrandr --current | awk '/ connected primary / {print $4; exit}')
+        [ -z "$GEOM" ] && GEOM=$(xrandr --current | awk '/ connected [0-9]+x[0-9]+/ {print $3; exit}')
+        if [[ "$GEOM" =~ ^([0-9]+x[0-9]+)\+([0-9]+)\+([0-9]+)$ ]]; then
+            echo "${BASH_REMATCH[1]} +${BASH_REMATCH[2]},${BASH_REMATCH[3]}"
+            return
+        fi
+    fi
+    if command -v xdpyinfo >/dev/null 2>&1; then
+        RES=$(xdpyinfo | awk '/dimensions:/ {print $2; exit}')
+        echo "${RES:-1920x1080} +0,0"
     else
-        echo "1920x1080"
+        echo "1920x1080 +0,0"
     fi
 }
 
 # Stop active recording if running
 if [ -f "$PIDFILE" ]; then
-    PID=$(cat "$PIDFILE")
-    if kill -0 "$PID" 2>/dev/null; then
+    PID=$(cat "$PIDFILE" 2>/dev/null || true)
+    if [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null; then
         kill -INT "$PID"
         while kill -0 "$PID" 2>/dev/null; do
             sleep 0.1
         done
-        rm -f "$PIDFILE"
+        LAST_OUT=$(cat "${PIDFILE}.out" 2>/dev/null || echo "$OUTDIR")
+        rm -f "$PIDFILE" "${PIDFILE}.out"
         signal_bar
-        notify_saved
+        notify_saved "$LAST_OUT"
         exit 0
     else
-        rm -f "$PIDFILE"
+        rm -f "$PIDFILE" "${PIDFILE}.out"
     fi
 fi
 
@@ -63,29 +72,43 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
 fi
 
 mkdir -p "$OUTDIR"
-RES=$(get_resolution)
+read -r RES OFFSET <<< "$(get_capture_geometry)"
 OUT="$OUTDIR/Screencast_$(date +'%Y-%m-%d_%H-%M-%S').mp4"
 
-# Auto-detect VA-API GPU device, otherwise fall back to CPU x264
+# Probe VA-API hardware encoding with a 1-frame test (prevents silent crash on NVIDIA/VMs)
 RENDER_DEV=$(find /dev/dri -name 'renderD*' 2>/dev/null | sort | head -n 1 || true)
+USE_VAAPI=0
+if [ -n "$RENDER_DEV" ] && ffmpeg -hide_banner -loglevel error \
+    -vaapi_device "$RENDER_DEV" -f lavfi -i nullsrc=s=256x256:d=0.1 \
+    -vf 'format=nv12,hwupload' -c:v h264_vaapi -frames:v 1 -f null - >/dev/null 2>&1; then
+    USE_VAAPI=1
+fi
 
-if [ -n "$RENDER_DEV" ] && ffmpeg -hide_banner -encoders 2>/dev/null | grep -q "h264_vaapi"; then
+if [ "$USE_VAAPI" -eq 1 ]; then
     ffmpeg -y -loglevel error \
         -vaapi_device "$RENDER_DEV" \
         -video_size "$RES" -framerate 30 \
-        -f x11grab -draw_mouse 1 -i "$DISPLAY_ID" \
+        -f x11grab -draw_mouse 1 -i "${DISPLAY_ID}${OFFSET}" \
         -vf 'format=nv12,hwupload' \
         -c:v h264_vaapi -qp 22 \
         -an "$OUT" >/dev/null 2>&1 &
 else
     ffmpeg -y -loglevel error \
         -video_size "$RES" -framerate 30 \
-        -f x11grab -draw_mouse 1 -i "$DISPLAY_ID" \
+        -f x11grab -draw_mouse 1 -i "${DISPLAY_ID}${OFFSET}" \
         -c:v libx264 -preset ultrafast -crf 22 -pix_fmt yuv420p \
         -an "$OUT" >/dev/null 2>&1 &
 fi
 
-echo $! > "$PIDFILE"
+REC_PID=$!
+sleep 0.25
+if ! kill -0 "$REC_PID" 2>/dev/null; then
+    notify "Error: Failed to start screen recording" "dialog-error"
+    exit 1
+fi
+
+echo "$REC_PID" > "$PIDFILE"
+echo "$OUT" > "${PIDFILE}.out"
 signal_bar
 notify "Recording started ($RES) — Ctrl+Alt+Shift+R to stop" "media-record"
 

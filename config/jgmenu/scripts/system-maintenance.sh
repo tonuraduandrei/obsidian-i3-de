@@ -6,24 +6,31 @@ run_root_clean() {
         apt-get clean && apt-get autoremove --purge -y
     elif command -v pacman &>/dev/null; then
         pacman -Sc --noconfirm
-        orphans=$(pacman -Qtdq)
-        [[ -n "$orphans" ]] && pacman -Rns $orphans --noconfirm
+        mapfile -t orphans < <(pacman -Qtdq 2>/dev/null)
+        (( ${#orphans[@]} > 0 )) && pacman -Rns "${orphans[@]}" --noconfirm
     elif command -v dnf &>/dev/null; then
         dnf clean all && dnf autoremove -y
     elif command -v zypper &>/dev/null; then
         zypper clean --all
     fi
 
-    rm -rf /var/crash/*
+    rm -rf /var/crash/* 2>/dev/null
     command -v journalctl &>/dev/null && journalctl --vacuum-time=3d
-    find /var/log -type f \( -name "*.gz" -o -name "*.1" -o -name "*.old" \) -delete
+    find /var/log -type f \( -name "*.gz" -o -name "*.1" -o -name "*.old" \) -delete 2>/dev/null
 }
 
-# Helper function for user cleanup
+# Helper function for user cleanup (preserves active GPU shader & fontconfig caches)
 run_user_clean() {
-    find "$HOME/.cache" -mindepth 1 -not -type s -not -name "*.lock" -delete 2>/dev/null
+    if [[ -d "$HOME/.cache" ]]; then
+        find "$HOME/.cache" -mindepth 1 \
+            -not -path "$HOME/.cache/fontconfig*" \
+            -not -path "$HOME/.cache/mesa_shader_cache*" \
+            -not -type s \
+            -not -name "*.lock" \
+            -delete 2>/dev/null
+    fi
     find "$HOME/.local/share/Trash/files" "$HOME/.local/share/Trash/info" -mindepth 1 -delete 2>/dev/null
-    command -v notify-send &>/dev/null && notify-send "Obsidian Maintenance" "System & user caches purged."
+    command -v notify-send &>/dev/null && notify-send -u low -i user-trash "Obsidian Maintenance" "System & user caches purged."
 }
 
 # 1. Root cleanup task executed via ~/.config/rofi/scripts/sudo.sh
@@ -71,7 +78,9 @@ if [[ "$1" == "--term-update" || "$1" == "--term-update-clean" ]]; then
         run_user_clean
     fi
 
+    # Refresh i3blocks (triggers Reboot Required check if kernel updated)
     pkill -RTMIN+10 i3blocks 2>/dev/null || true
+    pkill -RTMIN+14 i3blocks 2>/dev/null || true
     echo -e "\n\e[1;95m=== All Tasks Complete! Press Enter to close ===\e[0m"
     read -r
     exit 0
@@ -80,12 +89,15 @@ fi
 # 4. Calculate user junk size & output jgmenu items
 JUNK_SZ=$(LC_ALL=C du -shc "$HOME/.cache" "$HOME/.local/share/Trash/files" 2>/dev/null | tail -n1 | cut -f1)
 [[ -z "$JUNK_SZ" ]] && JUNK_SZ="0B"
-SCRIPT_PATH="$HOME/.config/jgmenu/scripts/system-maintenance.sh"
+SCRIPT_PATH=$(realpath "$0" 2>/dev/null || echo "$HOME/.config/jgmenu/scripts/system-maintenance.sh")
 
 cat <<MENU
 ^tag(maintenance)
 ^sep(Maintenance)
 [U] Update All,setsid -f kitty --class obsidian-float -T "System Update" "$SCRIPT_PATH" --term-update
-[C] Deep Clean ($JUNK_SZ),"$SCRIPT_PATH" --run-clean
+[C] Deep Clean ($JUNK_SZ),setsid -f "$SCRIPT_PATH" --run-clean
 [A] Update &amp; Clean All,setsid -f kitty --class obsidian-float -T "Update & Clean" "$SCRIPT_PATH" --term-update-clean
+^sep()
+[<] Back,^back()
 MENU
+

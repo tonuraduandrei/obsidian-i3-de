@@ -24,10 +24,22 @@ if [ -n "$BAT" ]; then
     pw=$(cat "$BAT/power_now" 2>/dev/null)
 
     health=""
-    [ -n "$ef" ] && [ -n "$ed" ] && [ "$ed" -gt 0 ] && health="HLTH:$((ef * 100 / ed))%"
+    if [ -n "$ef" ] && [ -n "$ed" ] && [ "$ed" -gt 0 ]; then
+        h_val=$((ef * 100 / ed))
+        [ "$h_val" -gt 100 ] && h_val=100
+        health="HLTH:${h_val}%"
+    fi
 
     watts=""
-    [ -n "$pw" ] && [ "$pw" -gt 0 ] && watts=$(awk -v p="$pw" 'BEGIN{printf "%.1fW", p/1000000}')
+    if [ -n "$pw" ] && [ "$pw" -gt 0 ]; then
+        watts=$(awk -v p="$pw" 'BEGIN{printf "%.1fW", p/1000000}')
+    else
+        cur=$(cat "$BAT/current_now" 2>/dev/null)
+        volt=$(cat "$BAT/voltage_now" 2>/dev/null)
+        if [ -n "$cur" ] && [ -n "$volt" ] && [ "$cur" -gt 0 ] && [ "$volt" -gt 0 ]; then
+            watts=$(awk -v c="$cur" -v v="$volt" 'BEGIN{printf "%.1fW", (c*v)/1000000000000}')
+        fi
+    fi
 
     header="BAT ${health} ${watts}"
 fi
@@ -66,3 +78,4 @@ cmd_time="sh -c 'grep -q \"^SHOW_TIME=1\" \"$BAT_SCRIPT\" && sed -i \"s/^SHOW_TI
     echo "^sep(DISPLAY)"
     echo "$t_label,$cmd_time"
 } | jgmenu --simple
+

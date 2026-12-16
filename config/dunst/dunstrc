@@ -12,6 +12,8 @@
     sort = yes
     notification_limit = 3
     mouse_left_click = do_action, close_current
+    min_icon_size = 48
+    max_icon_size = 64
 
 [osd]
     appname = "osd"

@@ -54,12 +54,12 @@ Obsidian i3 DE delivers a full desktop-environment workflow while staying light 
 
 ### Quick One-Line Install
 ```bash
-git clone --depth 1 https://github.com /tmp/obsidian-i3-de && cd /tmp/obsidian-i3-de && ./install.sh && rm -rf /tmp/obsidian-i3-de
+git clone --depth 1 https://github.com/tonuraduandrei/obsidian-i3-de.git /tmp/obsidian-i3-de && cd /tmp/obsidian-i3-de && ./install.sh && rm -rf /tmp/obsidian-i3-de
 ```
 
 ### Standard Clone & Install
 ```bash
-git clone https://github.com
+git clone https://github.com/tonuraduandrei/obsidian-i3-de.git
 cd obsidian-i3-de
 ./install.sh
 ```
