@@ -103,6 +103,7 @@
         },
         {
             "type": "disk",
+            "useAvailable": true,
             "key": " ├ 󰋊 ",
             "keyColor": "33",
         },

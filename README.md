@@ -25,12 +25,13 @@ A cohesive, lightweight, **distro-agnostic**, desktop-environment-style **i3-wm*
 
 Obsidian i3 DE delivers a full desktop-environment workflow while staying light enough for older hardware and low-RAM laptops.
 
+
 | Metric | Full Suite (Default) | Notes |
 | :--- | :--- | :--- |
 | **Idle RAM Usage** | **~350–400 MB** | Measured at cold boot with `picom`, `greenclip`, `i3blocks`, and `dunst` active |
 | **Minimum RAM** | **2 GB** | 4 GB+ recommended for modern web browsing |
-| **Added Disk Space (Mint / Ubuntu)** | **~250–400 MB** | Lightweight install on top of an existing desktop distro |
-| **Added Disk Space (Minimal / Netinstall)** | **~700 MB–1.1 GB** | Includes Xorg, Nemo, WebKit2GTK, Qt libraries, `kitty`, and `ffmpeg` |
+| **Verified Disk Footprint (Default)** | **102.92 MiB (`107,924,394` bytes)** | Exact byte-for-byte total across all 34 APT packages, VA-API drivers, `nemo`, `greenclip`, `mint-lock`, themes, icons, and configs |
+| **Verified Disk Footprint (`--with-sddm-pixie`)** | **122.87 MiB (`128,839,933` bytes)** | Adds SDDM, Qt QML modules (`8,795,136` bytes), and the Pixie login theme (`12,120,403` bytes) |
 | **Architecture** | **x86_64 / ARM64** | Compatible with any X11 Linux distribution |
 
 ## Highlights
