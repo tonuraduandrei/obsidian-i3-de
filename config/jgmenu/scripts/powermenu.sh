@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Kill any existing hung jgmenu instances
-killall -q jgmenu
+pkill -x jgmenu 2>/dev/null || true
 
 # 1. Check if a reboot is required (Debian/Ubuntu/Mint, Fedora, Arch)
 HEADER=""
@@ -11,11 +11,11 @@ if [[ -f /var/run/reboot-required ]] || \
     HEADER="^sep(<span foreground='#FF2A6D' weight='bold'>[!] REBOOT REQUIRED</span>)"
 fi
 
-# 2. Detect Lockscreen
-if command -v mint-lock >/dev/null 2>&1; then
-    LOCK_CMD="mint-lock"
-elif [[ -x "$HOME/.local/bin/mint-lock" ]]; then
+# 2. Detect Lockscreen (resolve full path so jgmenu always finds ~/.local/bin)
+if [[ -x "$HOME/.local/bin/mint-lock" ]]; then
     LOCK_CMD="$HOME/.local/bin/mint-lock"
+elif command -v mint-lock >/dev/null 2>&1; then
+    LOCK_CMD="$(command -v mint-lock)"
 elif [[ -x "$HOME/.local/bin/i3lock-expander" ]]; then
     LOCK_CMD="$HOME/.local/bin/i3lock-expander"
 elif command -v i3lock >/dev/null 2>&1; then

@@ -1,41 +1,64 @@
 #!/bin/sh
 
-SHOW_TIME=0
-SELF="$HOME/.config/jgmenu/scripts/battery.sh"
-
+TIME_STATE="${XDG_RUNTIME_DIR:-/tmp}/obsidian-bat-showtime"
 BAT=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n 1)
 [ -z "$BAT" ] && exit 0
 
 THRESH_FILE="$BAT/charge_control_end_threshold"
 
+toggle_time() {
+    if [ -f "$TIME_STATE" ]; then
+        rm -f "$TIME_STATE"
+    else
+        : > "$TIME_STATE"
+    fi
+}
+
+set_limit() {
+    if [ -w "$THRESH_FILE" ]; then
+        echo "$1" > "$THRESH_FILE" 2>/dev/null
+    fi
+}
+
+# Handle direct subcommands from jgmenu
+case "$1" in
+    toggle-time)
+        toggle_time
+        pkill -RTMIN+10 i3blocks 2>/dev/null || true
+        exit 0
+        ;;
+    set-limit)
+        set_limit "$2"
+        pkill -RTMIN+10 i3blocks 2>/dev/null || true
+        exit 0
+        ;;
+esac
+
+# Handle i3blocks mouse clicks
 case "$BLOCK_BUTTON" in
     1)
-        setsid -f ~/.config/jgmenu/scripts/powerprofiles.sh >/dev/null 2>&1
+        setsid -f "$HOME/.config/jgmenu/scripts/powerprofiles.sh" >/dev/null 2>&1
         ;;
     2)
-        if [ "$SHOW_TIME" = "1" ]; then
-            sed -i 's/^SHOW_TIME=1/SHOW_TIME=0/' "$SELF"
-            SHOW_TIME=0
-        else
-            sed -i 's/^SHOW_TIME=0/SHOW_TIME=1/' "$SELF"
-            SHOW_TIME=1
-        fi
+        toggle_time
         ;;
     3)
         if [ -w "$THRESH_FILE" ]; then
-            cur=$(cat "$THRESH_FILE" 2>/dev/null)
+            cur=$(tr -cd '0-9' < "$THRESH_FILE" 2>/dev/null)
             [ "${cur:-100}" -lt 100 ] && nxt=100 || nxt=80
-            echo "$nxt" > "$THRESH_FILE" 2>/dev/null
+            set_limit "$nxt"
         fi
         ;;
 esac
 
-PCT=$(cat "$BAT/capacity" 2>/dev/null || echo 0)
+[ -f "$TIME_STATE" ] && SHOW_TIME=1 || SHOW_TIME=0
+PCT=$(tr -cd '0-9' < "$BAT/capacity" 2>/dev/null)
+PCT="${PCT:-0}"
 STATUS=$(cat "$BAT/status" 2>/dev/null || echo "Unknown")
-THRESH=$(cat "$THRESH_FILE" 2>/dev/null)
+THRESH=$(tr -cd '0-9' < "$THRESH_FILE" 2>/dev/null)
 
 # --- Low & Full / Threshold Battery Alerts ---
-STATE_FILE="/tmp/obsidian-bat-state"
+STATE_FILE="${XDG_RUNTIME_DIR:-/tmp}/obsidian-bat-state"
 LAST_STATE=$(cat "$STATE_FILE" 2>/dev/null)
 LIMIT="${THRESH:-100}"
 
@@ -63,9 +86,17 @@ elif [ "$PCT" -gt 20 ] && [ "$PCT" -lt $((LIMIT - 2)) ]; then
 fi
 # ---------------------------------------------
 
-EN=$(cat "$BAT/energy_now" "$BAT/charge_now" 2>/dev/null | head -n 1)
-EF=$(cat "$BAT/energy_full" "$BAT/charge_full" 2>/dev/null | head -n 1)
-PW=$(cat "$BAT/power_now" "$BAT/current_now" 2>/dev/null | head -n 1)
+if [ -r "$BAT/energy_now" ] && [ -r "$BAT/power_now" ]; then
+    EN=$(cat "$BAT/energy_now" 2>/dev/null)
+    EF=$(cat "$BAT/energy_full" 2>/dev/null)
+    PW=$(cat "$BAT/power_now" 2>/dev/null)
+elif [ -r "$BAT/charge_now" ] && [ -r "$BAT/current_now" ]; then
+    EN=$(cat "$BAT/charge_now" 2>/dev/null)
+    EF=$(cat "$BAT/charge_full" 2>/dev/null)
+    PW=$(cat "$BAT/current_now" 2>/dev/null)
+else
+    EN=0; EF=0; PW=0
+fi
 
 awk -v pct="$PCT" -v st="$STATUS" -v t="$THRESH" -v en="$EN" -v ef="$EF" -v pw="$PW" -v show_tm="$SHOW_TIME" '
 BEGIN {

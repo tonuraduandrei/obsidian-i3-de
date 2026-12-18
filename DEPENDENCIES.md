@@ -24,7 +24,7 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`flameshot`** — Interactive screenshot and annotation tool
 * **`maim`** & **`slop`** — Command-line screenshot and region selection utilities
 * **`ffmpeg`** (`ffmpeg-free` on Fedora; pair with `intel-media-driver` or `mesa-va-drivers` for hardware VA-API) — Instant CLI screen recording with hardware VA-API / `libx264` support
-* **`simplescreenrecorder`** (available via RPM Fusion Free on Fedora) — Graphical screen recording utility
+* **`simplescreenrecorder`** *(optional)*  (available via RPM Fusion Free on Fedora) — Graphical screen recording utility
 * **`xclip`** — Command-line X11 clipboard interface
 * **`greenclip`** (`rofi-greenclip` on Arch AUR, or static `x86_64` binary from [erebe/greenclip](https://github.com)) — Lightweight X11 clipboard history daemon integrated with `rofi`
 
@@ -48,7 +48,7 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`python3`** — Python 3 runtime (also used by the live `i3blocks` bar module editor)
 * **`python3-gi` (`python-gobject`)** — GObject Introspection bindings for GTK
 * **`gir1.2-gtk-3.0`** (`gtk3` on Arch / Fedora) — GTK 3 toolkit bindings
-* **`gir1.2-webkit2-4.1`** (`webkit2gtk-4.1` on Arch / `webkit2gtk4.1` on Fedora) — WebKitGTK engine used by the First-Boot Welcome Hub, interactive cheatsheet, and `mint-lock`
+* **`gir1.2-webkit2-4.1`, `gir1.2-notify-0.7`** (`webkit2gtk-4.1` on Arch / `webkit2gtk4.1` on Fedora) — WebKitGTK and libnotify bindings used by the First-Boot Welcome Hub, interactive cheatsheet, `mint-lock`, and clickable action notifications
 * **`python3-xlib`** (`python-xlib` on Arch / `python3-xlib` on Fedora) — X11 protocol bindings used by `mint-lock`'s lock screen supervisor
 * **`python3-pam`** (`python-pam` on Arch / `pip install python-pam` on Fedora) — PAM authentication bindings used by `mint-lock` to verify passwords and fingerprints
 

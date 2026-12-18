@@ -11,15 +11,29 @@ notify() {
 }
 
 notify_saved() {
-    command -v notify-send >/dev/null 2>&1 || return 0
-    nohup bash -c '
-        ACTION=$(notify-send -a "ScreenRecorder" -w -t 8000 -i "camera-video" \
-            --action="default=Open Videos" \
-            "Screen Recorder" "Saved: $2\n(Click to open folder)" 2>/dev/null || true)
-        if [ -n "$ACTION" ]; then
-            setsid -f xdg-open "$1" >/dev/null 2>&1
-        fi
-    ' _ "$OUTDIR" "$(basename "$1")" >/dev/null 2>&1 &
+    local FILE_PATH="$1"
+    local OUT_DIR="$OUTDIR"
+    setsid -f /usr/bin/python3 -c '
+import sys, subprocess, gi
+gi.require_version("Notify", "0.7")
+from gi.repository import Notify, GLib
+
+out_dir, filename = sys.argv[1], sys.argv[2]
+loop = GLib.MainLoop()
+Notify.init("ScreenRecorder")
+n = Notify.Notification.new("Screen Recorder", f"Saved: {filename}\n(Click to open folder)", "camera-video")
+n.set_timeout(8000)
+
+def on_action(notif, action, *args):
+    subprocess.Popen(["xdg-open", out_dir], start_new_session=True)
+    loop.quit()
+
+n.add_action("default", "Open Videos", on_action)
+n.connect("closed", lambda *a: loop.quit())
+n.show()
+loop.run()
+' "$OUT_DIR" "$(basename "$FILE_PATH")" >/dev/null 2>&1
+    sleep 0.1
 }
 
 signal_bar() {

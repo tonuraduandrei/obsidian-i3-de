@@ -187,7 +187,7 @@ for_window [class="Screenkey"] floating enable, border none
 exec_always --no-startup-id sh -c 'xset s off -dpms && xset s noblank && ~/.config/i3/nightlight.sh --restore && (pgrep -x picom >/dev/null || picom --config ~/.config/i3/picom.conf -b)'
 exec_always --no-startup-id killall -q dunst; dunst &
 exec --no-startup-id sh -c '[ -x ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/.config/i3/wallpaper.jpg'
-exec --no-startup-id ~/.local/bin/greenclip daemon
+exec --no-startup-id sh -c 'greenclip daemon >/dev/null 2>&1'
 exec --no-startup-id flameshot
 exec_always --no-startup-id killall -q csd-media-keys
 exec --no-startup-id ~/.config/i3/welcome.py
