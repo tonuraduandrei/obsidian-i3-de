@@ -249,17 +249,22 @@ if [ "$WITH_SDDM_PIXIE" = true ]; then
         printf "[Theme]\nCurrent=pixie\n" | sudo tee /etc/sddm.conf.d/10-pixie.conf >/dev/null
         printf "[General]\nInputMethod=\n" | sudo tee /etc/sddm.conf.d/20-disable-vkeyboard.conf >/dev/null
 
-        # Configure user avatar from ~/Desktop/.face (or ~/.face if already present)
+        # Install avatar directly to SDDM's system faces directory and clean up home copies
+        AVATAR_SRC=""
         if [ -f "$HOME/Desktop/.face" ]; then
-            cp "$HOME/Desktop/.face" "$HOME/.face"
+            AVATAR_SRC="$HOME/Desktop/.face"
+        elif [ -f "$HOME/.face" ]; then
+            AVATAR_SRC="$HOME/.face"
+        elif [ -f "$HOME/.face.icon" ]; then
+            AVATAR_SRC="$HOME/.face.icon"
         fi
-        if [ -f "$HOME/.face" ]; then
-            chmod 711 "$HOME"
-            chmod 644 "$HOME/.face"
+
+        if [ -n "$AVATAR_SRC" ]; then
             sudo mkdir -p /usr/share/sddm/faces
-            sudo cp "$HOME/.face" "/usr/share/sddm/faces/$USER.face.icon"
+            sudo cp "$AVATAR_SRC" "/usr/share/sddm/faces/$USER.face.icon"
             sudo chmod 644 "/usr/share/sddm/faces/$USER.face.icon"
-            echo "    Configured SDDM user avatar from .face."
+            rm -f "$HOME/.face" "$HOME/.face.icon"
+            echo "    Configured SDDM user avatar in /usr/share/sddm/faces/ and removed home .face files."
         else
             echo "NOTE: ~/Desktop/.face not found; skipped SDDM avatar setup."
         fi
