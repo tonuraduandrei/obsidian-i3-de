@@ -89,10 +89,18 @@ if [ -f /usr/local/bin/greenclip ]; then
     sudo rm -f /usr/local/bin/greenclip
     echo "  Removed /usr/local/bin/greenclip"
 fi
-if [ "$REMOVE_SDDM_PIXIE" = true ] || [ -f /etc/sddm.conf.d/10-pixie.conf ] || [ -d /usr/share/sddm/themes/pixie ]; then
+if [ "$REMOVE_SDDM_PIXIE" = true ] || [ -f /etc/sddm.conf.d/10-pixie.conf ] || [ -f /etc/sddm.conf.d/20-disable-vkeyboard.conf ] || [ -d /usr/share/sddm/themes/pixie ]; then
     if [ -f /etc/sddm.conf.d/10-pixie.conf ]; then
         sudo rm -f /etc/sddm.conf.d/10-pixie.conf
         echo "  Removed /etc/sddm.conf.d/10-pixie.conf"
+    fi
+    if [ -f /etc/sddm.conf.d/20-disable-vkeyboard.conf ]; then
+        sudo rm -f /etc/sddm.conf.d/20-disable-vkeyboard.conf
+        echo "  Removed /etc/sddm.conf.d/20-disable-vkeyboard.conf"
+    fi
+    if [ -f "/usr/share/sddm/faces/$USER.face.icon" ]; then
+        sudo rm -f "/usr/share/sddm/faces/$USER.face.icon"
+        echo "  Removed /usr/share/sddm/faces/$USER.face.icon"
     fi
     if [ -d /usr/share/sddm/themes/pixie ]; then
         sudo rm -rf /usr/share/sddm/themes/pixie
