@@ -52,6 +52,7 @@ Obsidian i3 DE delivers a full desktop-environment workflow while staying light 
 * **Unified AMOLED + Dracula Styling:** Ships with `Adwaita-AMOLED`, `Dracula` icons, a custom neon-purple GTK3 accent overlay, and matching `kitty`, `rofi` (including `greenclip` clipboard menu), `dunst`, and `btop` configs.
 
 ## Installation
+> **X11 Edition (i3-wm)** • Prefer Wayland? Check out my SwayFX desktop environment at **[tonuraduandrei/Obsidian-Sway-DE](https://github.com/tonuraduandrei/Obsidian-Sway-DE)**
 
 ### Quick One-Line Install
 ```bash
