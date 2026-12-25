@@ -86,7 +86,9 @@ cd obsidian-i3-de
 ./uninstall.sh
 ```
 
-*(If you installed SDDM + Pixie and also want to switch back to your previous display manager such as LightDM or GDM, run `./uninstall.sh --with-sddm-pixie`.)*
+*(If you installed SDDM + Pixie and also want to switch back to your previous display manager such as LightDM or GDM, run `./uninstall.sh --all                # Full cleanup (mint-lock + SDDM Pixie)
+./uninstall.sh --remove-mint-lock   # Remove mint-lock & theme explorer
+./uninstall.sh --remove-sddm-pixie  # Remove Pixie SDDM theme & restore previous DM`.)*
 
 ## Essential Shortcuts
 

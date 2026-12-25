@@ -44,7 +44,7 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`xdg-utils`** — Desktop integration utilities (`xdg-mime`, `xdg-open`) for default file manager and link handling
 * **`x11-xserver-utils` (`xorg-xrandr` / `xrandr`)** — X11 display resolution and multi-monitor configuration utility
 
-## Python & WebKit (For Welcome Hub, Cheatsheet & `mint-lock`)
+## Python & WebKit (Welcome Hub, Cheatsheet & Optional `--with-mint-lock`)
 * **`python3`** — Python 3 runtime (also used by the live `i3blocks` bar module editor)
 * **`python3-gi` (`python-gobject`)** — GObject Introspection bindings for GTK
 * **`gir1.2-gtk-3.0`** (`gtk3` on Arch / Fedora) — GTK 3 toolkit bindings
@@ -52,7 +52,7 @@ If your Linux distribution's package manager is not supported automatically by `
 * **`python3-xlib`** (`python-xlib` on Arch / `python3-xlib` on Fedora) — X11 protocol bindings used by `mint-lock`'s lock screen supervisor
 * **`python3-pam`** (`python-pam` on Arch / `pip install python-pam` on Fedora) — PAM authentication bindings used by `mint-lock` to verify passwords and fingerprints
 
-## Optional: SDDM + Pixie Login Theme (`--with-sddm-pixie`)
+## Optional: SDDM + Pixie Login Theme (`--with-sddm-pixie` / `--all`)
 * **`sddm`** & **`git`** — Display manager and theme repository fetcher
 * **Qt6 QML Modules (Modern Distros):** `qml6-module-qtquick-controls`, `qml6-module-qtquick-layouts`, `qml6-module-qtquick-effects`, `qml6-module-qt5compat-graphicaleffects`, `libqt6svg6` (Debian/Ubuntu) · `qt6-svg`, `qt6-declarative`, `qt6-5compat` (Arch/Fedora)
 * **Qt5 QML Modules (Ubuntu 22.04/24.04, Debian 12, Linux Mint LTS):** `qml-module-qtgraphicaleffects`, `qml-module-qtquick-controls2`, `libqt5svg5`
