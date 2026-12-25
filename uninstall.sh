@@ -2,20 +2,31 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REMOVE_MINT_LOCK=false
 REMOVE_SDDM_PIXIE=false
 
 for arg in "$@"; do
     case "$arg" in
-        --with-sddm-pixie)
+        --remove-mint-lock)
+            REMOVE_MINT_LOCK=true
+            ;;
+        --remove-sddm-pixie|--with-sddm-pixie)
+            REMOVE_SDDM_PIXIE=true
+            ;;
+        --all)
+            REMOVE_MINT_LOCK=true
             REMOVE_SDDM_PIXIE=true
             ;;
         -h|--help)
-            echo "Usage: ./uninstall.sh [--with-sddm-pixie]"
+            echo "Usage: ./uninstall.sh [OPTIONS]"
+            echo "  --remove-mint-lock   Remove mint-lock & theme explorer"
+            echo "  --remove-sddm-pixie  Remove Pixie SDDM theme & restore previous display manager"
+            echo "  --all                Full cleanup (mint-lock + SDDM Pixie)"
             exit 0
             ;;
         *)
             echo "Unknown option: $arg"
-            echo "Usage: ./uninstall.sh [--with-sddm-pixie]"
+            echo "Usage: ./uninstall.sh [--remove-mint-lock] [--remove-sddm-pixie] [--all]"
             exit 1
             ;;
     esac
@@ -61,16 +72,20 @@ rm -f /tmp/obsidian-bat-state /tmp/obsidian-cover.jpg /tmp/obsidian-art-* \
 rm -f "$HOME/.config/greenclip.toml" "$HOME/.cache/greenclip.history" 2>/dev/null || true
 rm -rf /tmp/greenclip 2>/dev/null || true
 
-# 2. Remove mint-lock, Adwaita-AMOLED theme, and Dracula icons
-echo -e "\n${CYAN}[2/4] Removing mint-lock, themes, and icons...${NC}"
-rm -rf "$HOME/.config/mint-lock"
-rm -rf "$HOME/.local/share/mint-lock"
-rm -f  "$HOME/.local/bin/mint-lock"
-rm -f  "$HOME/.local/share/applications/mint-lock-explorer.desktop"
+# 2. Remove themes, icons, and optionally mint-lock
+echo -e "\n${CYAN}[2/4] Removing themes, icons, and optional components...${NC}"
 rm -rf "$HOME/.local/share/themes/Adwaita-AMOLED"
 rm -rf "$HOME/.local/share/icons/Dracula"
-command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
-echo "  Removed mint-lock, Adwaita-AMOLED, and Dracula icons."
+if [ "$REMOVE_MINT_LOCK" = true ] || [ -d "$HOME/.local/share/mint-lock" ] || [ -f "$HOME/.local/bin/mint-lock" ]; then
+    rm -rf "$HOME/.config/mint-lock"
+    rm -rf "$HOME/.local/share/mint-lock"
+    rm -f  "$HOME/.local/bin/mint-lock"
+    rm -f  "$HOME/.local/share/applications/mint-lock-explorer.desktop"
+    command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+    echo "  Removed mint-lock, Adwaita-AMOLED, and Dracula icons."
+else
+    echo "  Removed Adwaita-AMOLED and Dracula icons."
+fi
 
 # 3. Revert system-level battery threshold, Bluetooth & SDDM settings
 echo -e "\n${CYAN}[3/4] Reverting system-level rules (requires sudo)...${NC}"
