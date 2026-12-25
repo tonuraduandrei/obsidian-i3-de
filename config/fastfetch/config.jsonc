@@ -10,8 +10,11 @@
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
        "logo":
         {
-    "type": "kitty-direct",
-    "source": "~/.config/fastfetch/icon.png",
+    "type": "file",
+    "source": "~/.config/fastfetch/obsidian.txt",
+    "color": {
+            "1": "#9D4EDD"
+        },
     "padding"
     : {
       "top": 1,
