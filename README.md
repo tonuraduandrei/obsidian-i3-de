@@ -72,7 +72,9 @@ cd obsidian-i3-de
 To also install SDDM with the Material You [Pixie SDDM](https://github.com/xCaptaiN09/pixie-sddm) theme (auto-selecting Qt6 or Qt5 and syncing your Obsidian wallpaper palette):
 
 ```bash
-./install.sh --with-sddm-pixie
+./install.sh --all              # Full install (i3 + mint-lock + SDDM Pixie)
+./install.sh --with-mint-lock   # Include WebKit2 mint-lock & theme explorer
+./install.sh --with-sddm-pixie  # Include SDDM + Pixie login theme
 ```
 
 ### Uninstallation

@@ -3,19 +3,27 @@ set -e
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d_%H%M%S)"
+WITH_MINT_LOCK=false
 WITH_SDDM_PIXIE=false
 for arg in "$@"; do
     case "$arg" in
+        --with-mint-lock)
+            WITH_MINT_LOCK=true
+            ;;
         --with-sddm-pixie)
             WITH_SDDM_PIXIE=true
             ;;
+        --all)
+            WITH_MINT_LOCK=true
+            WITH_SDDM_PIXIE=true
+            ;;
         -h|--help)
-            echo "Usage: ./install.sh [--with-sddm-pixie]"
+            echo "Usage: ./install.sh [--with-mint-lock] [--with-sddm-pixie] [--all]"
             exit 0
             ;;
         *)
             echo "Unknown option: $arg"
-            echo "Usage: ./install.sh [--with-sddm-pixie]"
+            echo "Usage: ./install.sh [--with-mint-lock] [--with-sddm-pixie] [--all]"
             exit 1
             ;;
     esac
@@ -23,7 +31,7 @@ done
 echo "==> Detecting package manager and installing dependencies..."
 if command -v apt >/dev/null 2>&1; then
     sudo apt update
-    sudo apt install -y i3 i3blocks curl jgmenu rofi kitty btop picom dunst feh nemo \
+    sudo apt install -y i3 i3blocks i3lock curl jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip lxappearance pavucontrol arandr redshift \
         network-manager-gnome playerctl brightnessctl \
         xfonts-terminus python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 gir1.2-notify-0.7 \
@@ -31,7 +39,7 @@ if command -v apt >/dev/null 2>&1; then
         ffmpeg libnotify-bin xdg-utils x11-xserver-utils
     sudo apt install -y simplescreenrecorder 2>/dev/null || echo "NOTE: simplescreenrecorder unavailable in apt; built-in Ctrl+Alt+Shift+R ffmpeg recorder is ready."
 elif command -v pacman >/dev/null 2>&1; then
-    sudo pacman -Syu --needed --noconfirm i3-wm i3blocks curl rofi kitty btop \
+    sudo pacman -Syu --needed --noconfirm i3-wm i3blocks i3lock curl rofi kitty btop \
         picom dunst feh nemo flameshot maim slop xdotool xclip lxappearance \
         pavucontrol arandr redshift network-manager-applet playerctl \
         brightnessctl terminus-font python python-gobject gtk3 webkit2gtk-4.1 \
@@ -52,7 +60,7 @@ elif command -v dnf >/dev/null 2>&1; then
     sudo dnf install -y \
         "https://${HOST}/free/fedora/rpmfusion-free-release-${FEDORA_VER}.noarch.rpm" \
         "https://${HOST}/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA_VER}.noarch.rpm" 2>/dev/null || true
-    sudo dnf install -y i3 i3blocks curl jgmenu rofi kitty btop picom dunst feh nemo \
+    sudo dnf install -y i3 i3blocks i3lock curl jgmenu rofi kitty btop picom dunst feh nemo \
         flameshot maim slop xdotool xclip lxappearance pavucontrol arandr redshift \
         network-manager-applet nm-connection-editor playerctl brightnessctl \
         terminus-fonts terminus-fonts-legacy-x11 python3 python3-pip python3-gobject \
@@ -134,20 +142,24 @@ for dir in "$REPO_DIR"/config/*; do
     cp -r "$dir" "$HOME/.config/"
 done
 
-if [ -d "$HOME/.config/mint-lock" ]; then
-    cp -r "$HOME/.config/mint-lock" "$BACKUP_DIR/"
-fi
+if [ "$WITH_MINT_LOCK" = true ]; then
+    if [ -d "$HOME/.config/mint-lock" ]; then
+        cp -r "$HOME/.config/mint-lock" "$BACKUP_DIR/"
+    fi
 
-echo "==> Installing mint-lock..."
-if [ -d "$REPO_DIR/mint-lock/app" ]; then
-    mkdir -p "$HOME/.local/bin" "$HOME/.local/share/mint-lock/designs" "$HOME/.config/mint-lock" "$HOME/.local/share/applications"
-    cp -r "$REPO_DIR/mint-lock/app" "$HOME/.local/share/mint-lock/"
-    ln -sfn "$HOME/.local/share/mint-lock/app/web/lib" "$HOME/.local/share/mint-lock/lib"
-    [ -f "$REPO_DIR/mint-lock/config.json" ] && [ ! -f "$HOME/.config/mint-lock/config.json" ] && cp "$REPO_DIR/mint-lock/config.json" "$HOME/.config/mint-lock/"
-    [ -f "$REPO_DIR/mint-lock/mint-lock-explorer.desktop" ] && cp "$REPO_DIR/mint-lock/mint-lock-explorer.desktop" "$HOME/.local/share/applications/"
-    sed -i '1s|^#!/usr/bin/env python3.*|#!/usr/bin/python3|' "$HOME/.local/share/mint-lock/app/bin/mint-lock" 2>/dev/null || true
-    ln -sf "$HOME/.local/share/mint-lock/app/bin/mint-lock" "$HOME/.local/bin/mint-lock"
-    chmod +x "$HOME/.local/share/mint-lock/app/bin/mint-lock"
+    echo "==> Installing mint-lock (--with-mint-lock)..."
+    if [ -d "$REPO_DIR/mint-lock/app" ]; then
+        mkdir -p "$HOME/.local/bin" "$HOME/.local/share/mint-lock/designs" "$HOME/.config/mint-lock" "$HOME/.local/share/applications"
+        cp -r "$REPO_DIR/mint-lock/app" "$HOME/.local/share/mint-lock/"
+        ln -sfn "$HOME/.local/share/mint-lock/app/web/lib" "$HOME/.local/share/mint-lock/lib"
+        [ -f "$REPO_DIR/mint-lock/config.json" ] && [ ! -f "$HOME/.config/mint-lock/config.json" ] && cp "$REPO_DIR/mint-lock/config.json" "$HOME/.config/mint-lock/"
+        [ -f "$REPO_DIR/mint-lock/mint-lock-explorer.desktop" ] && cp "$REPO_DIR/mint-lock/mint-lock-explorer.desktop" "$HOME/.local/share/applications/"
+        sed -i '1s|^#!/usr/bin/env python3.*|#!/usr/bin/python3|' "$HOME/.local/share/mint-lock/app/bin/mint-lock" 2>/dev/null || true
+        ln -sf "$HOME/.local/share/mint-lock/app/bin/mint-lock" "$HOME/.local/bin/mint-lock"
+        chmod +x "$HOME/.local/share/mint-lock/app/bin/mint-lock"
+    fi
+else
+    sed -i 's|exec --no-startup-id ~/.local/bin/mint-lock lock|exec --no-startup-id i3lock -c 080510|' "$HOME/.config/i3/config"
 fi
 
 echo "==> Installing Adwaita-AMOLED theme and Dracula icons..."
@@ -238,10 +250,13 @@ if [ "$WITH_SDDM_PIXIE" = true ]; then
         sudo cp -r "$PIXIE_TMP/pixie-sddm" /usr/share/sddm/themes/pixie
         sudo rm -rf /usr/share/sddm/themes/pixie/.git
 
-        # Sync Obsidian wallpaper so Material You extracts matching purple tones
+        # Sync Obsidian wallpaper & AMOLED purple theme settings
         if [ -f "$HOME/.config/i3/wallpaper.jpg" ] && [ -f /usr/share/sddm/themes/pixie/theme.conf ]; then
-            sudo cp "$HOME/.config/i3/wallpaper.jpg" /usr/share/sddm/themes/pixie/assets/obsidian-wallpaper.jpg 2>/dev/null || true
-            sudo sed -i 's|^Background=.*|Background="assets/obsidian-wallpaper.jpg"|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+            sudo cp "$HOME/.config/i3/wallpaper.jpg" /usr/share/sddm/themes/pixie/assets/background.jpg 2>/dev/null || true
+            sudo sed -i -E 's|^background=.*|background=assets/background.jpg|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+            sudo sed -i -E 's|^accentColor=.*|accentColor=#9D4EDD|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+            sudo sed -i -E 's|^backgroundColor=.*|backgroundColor=#080510|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+            sudo sed -i -E 's|^textColor=.*|textColor=#F3E8FF|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
         fi
 
         # Set Pixie as the active SDDM theme and disable virtual keyboard
@@ -262,7 +277,7 @@ if [ "$WITH_SDDM_PIXIE" = true ]; then
         if [ -n "$AVATAR_SRC" ]; then
             sudo mkdir -p /usr/share/sddm/faces
             sudo cp "$AVATAR_SRC" "/usr/share/sddm/faces/$USER.face.icon"
-            sudo chmod 644 "/usr/share/sddm/faces/$USER.face.icon"
+            sudo cp "$AVATAR_SRC" /usr/share/sddm/themes/pixie/assets/avatar.jpg && sudo chmod 644 "/usr/share/sddm/faces/$USER.face.icon" /usr/share/sddm/themes/pixie/assets/avatar.jpg
             rm -f "$HOME/.face" "$HOME/.face.icon"
             echo "    Configured SDDM user avatar in /usr/share/sddm/faces/ and removed home .face files."
         else
